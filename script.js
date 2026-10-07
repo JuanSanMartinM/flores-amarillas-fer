@@ -1,257 +1,181 @@
-const CONFIG = {
-  name: "Fer",
-  signature: "Juan",
-  starMessages: [
-    "Me encanta la paz que siento cuando estoy contigo.",
-    "Gracias por dejarme conocer cada día un poquito más de ti.",
-    "Me haces querer cuidar los detalles, por contigo todo me importa.",
-    "Tu forma de ser hace que incluso los días pesados se sientan más bonitos.",
-    "Contigo quiero vivir todo.",
-    "Hay personas que llegan haciendo ruido. Tú llegaste dando paz.",
-    "Mi lugar favorito últimamente se parece mucho a estar contigo."
-  ],
-  captions: [
-    "Donde todo empezó a sentirse especial.",
-    "Contigo, hasta lo cotidiano se siente bonito.",
-    "Y quiero seguir haciendo recuerdos contigo."
-  ]
-};
-
-const screens = {
-  hero: document.getElementById('hero'),
-  garden: document.getElementById('garden'),
-  memories: document.getElementById('memories'),
-  poem: document.getElementById('poemSection'),
-  final: document.getElementById('final')
-};
-
-const startBtn = document.getElementById('startBtn');
-const starBtn = document.getElementById('starBtn');
-const kissBtn = document.getElementById('kissBtn');
-const memoriesBtn = document.getElementById('memoriesBtn');
-const poemBtn = document.getElementById('poemBtn');
-const finalBtn = document.getElementById('finalBtn');
-const replayBtn = document.getElementById('replayBtn');
-const flowers = document.getElementById('flowers');
-const skyStars = document.getElementById('skyStars');
-const messageBox = document.getElementById('messageBox');
-const kissLayer = document.getElementById('kissLayer');
-
-let messageIndex = 0;
-
-function goTo(name) {
-  Object.values(screens).forEach(el => el.classList.add('hidden'));
-  screens[name].classList.remove('hidden');
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-}
-
-function makeStars(count = 64) {
-  skyStars.innerHTML = '';
-  for (let i = 0; i < count; i++) {
-    const star = document.createElement('span');
-    star.className = 'star';
-    star.style.left = `${Math.random() * 100}%`;
-    star.style.top = `${Math.random() * 100}%`;
-    star.style.setProperty('--dur', `${1.4 + Math.random() * 2.8}s`);
-    star.style.setProperty('--op', `${0.25 + Math.random() * 0.65}`);
-    skyStars.appendChild(star);
-  }
-}
-
-function bouquetScale() {
-  const w = Math.min(window.innerWidth || 390, 900);
-  if (w <= 380) return 0.72;
-  if (w <= 430) return 0.78;
-  if (w <= 520) return 0.84;
-  if (w <= 720) return 0.92;
-  return 1;
-}
-
-function baseFlower({ type, left, size, height, tilt, delay, color, light, spray }) {
-  const scale = bouquetScale();
-  const flower = document.createElement('div');
-  flower.className = `flower ${type}`;
-  flower.style.setProperty('--left', `${left}%`);
-  flower.style.setProperty('--bloom-size', `${Math.round(size * scale)}px`);
-  flower.style.setProperty('--height', `${Math.round(height * scale)}px`);
-  flower.style.setProperty('--tilt', `${tilt}deg`);
-  flower.style.setProperty('--delay', `${delay}s`);
-  flower.style.setProperty('--petal', color || '#ffd533');
-  flower.style.setProperty('--petal-light', light || '#fff4a8');
-  flower.style.setProperty('--spray', spray || '#fff1ac');
-
-  const stem = document.createElement('div');
-  stem.className = 'stem';
-  if (type === 'spray') stem.style.setProperty('--stem-width', '3px');
-  flower.appendChild(stem);
-
-  const leafCount = type === 'spray' ? 1 : 2;
-  for (let l = 0; l < leafCount; l++) {
-    const leaf = document.createElement('div');
-    leaf.className = `leaf ${l === 0 ? 'left' : ''}`;
-    leaf.style.setProperty('--leaf-bottom', `${27 + l * 20}%`);
-    leaf.style.setProperty('--leaf-rot', `${16 + l * 9}deg`);
-    flower.appendChild(leaf);
-  }
-
-  const bloom = document.createElement('div');
-  bloom.className = 'bloom';
-
-  if (type === 'sunflower') {
-    for (let i = 0; i < 20; i++) {
-      const petal = document.createElement('span');
-      petal.className = 'petal';
-      petal.style.setProperty('--r', `${i * 18}deg`);
-      bloom.appendChild(petal);
+/* ───────── Estrellas de fondo: repartidas al azar, algunas titilan ───────── */
+document.addEventListener("DOMContentLoaded", () => {
+  document.querySelectorAll(".stars").forEach((cielo) => {
+    const caja = cielo.getBoundingClientRect();
+    const cuantas = Math.max(40, Math.min(170, Math.round((caja.width * caja.height) / 5200)));
+    for (let i = 0; i < cuantas; i++) {
+      const s = document.createElement("i");
+      const grande = Math.random() < 0.12;
+      const t = grande ? 2 + Math.random() * 1.2 : 0.8 + Math.random() * 1.1;
+      const o = (0.3 + Math.random() * 0.6).toFixed(2);
+      s.style.cssText = `width:${t}px;height:${t}px;left:${Math.random() * 100}%;top:${Math.random() * 100}%;opacity:${o};--o:${o}`;
+      if (i % 5 === 0) s.className = "oro";
+      if (grande) s.style.boxShadow = "0 0 6px rgba(255,240,190,.8)";
+      if (Math.random() < 0.3) {
+        s.classList.add("titila");
+        s.style.setProperty("--t", (3 + Math.random() * 4).toFixed(1) + "s");
+        s.style.setProperty("--r", (-Math.random() * 6).toFixed(1) + "s");
+      }
+      cielo.appendChild(s);
     }
-    const center = document.createElement('span');
-    center.className = 'center';
-    bloom.appendChild(center);
+  });
+});
+
+
+/* ───────── Poema: cielo de pinceladas + versos que aparecen ───────── */
+(function () {
+  document.documentElement.classList.add("js");
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Versos, caminitos y constelación: aparecen al llegar a ellos
+  const piezas = document.querySelectorAll(".verse, .camino, .juntos, .mapa");
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, { threshold: 0.35, rootMargin: "0px 0px -8% 0px" });
+    piezas.forEach((el) => io.observe(el));
+  } else {
+    piezas.forEach((el) => el.classList.add("in"));
   }
 
-  if (type === 'daisy') {
-    const petals = size < 52 ? 12 : 14;
-    for (let i = 0; i < petals; i++) {
-      const petal = document.createElement('span');
-      petal.className = 'petal';
-      petal.style.setProperty('--r', `${i * (360 / petals)}deg`);
-      bloom.appendChild(petal);
-    }
-    const center = document.createElement('span');
-    center.className = 'center';
-    bloom.appendChild(center);
-  }
+  // Cielo pintado
+  const canvas = document.querySelector(".sky-canvas");
+  if (!canvas || !canvas.getContext) return;
+  const ctx = canvas.getContext("2d");
+  let trazos = [], idx = 0, porFrame = 60, raf = 0, empezo = false, anchoPrevio = 0;
 
-  if (type === 'spray') {
-    const dots = [
-      [47, 15, 12], [25, 30, 9], [69, 31, 8], [39, 48, 10], [61, 55, 7],
-      [17, 60, 7], [79, 66, 8], [48, 75, 6], [31, 82, 6], [70, 86, 5]
+  function azar(seed) { return () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296; }
+  const elegir = (r, arr) => arr[Math.floor(r() * arr.length)];
+
+  const AZUL_HONDO = ["#0c1b45", "#122a63", "#16337a", "#1a3d8c", "#2456b0"];
+  const AZUL_MEDIO = ["#2456b0", "#3a6fc4", "#4f86d4", "#1a3d8c", "#6f9bd8"];
+  const AZUL_CLARO = ["#8db4e3", "#bcd3ee", "#6f9bd8", "#e4e3c4", "#4f86d4"];
+  const ORO = ["#f3cf55", "#e9b93f", "#d99a2b", "#f6dc7a", "#c9c27a"];
+  const LUZ = ["#fff6c9", "#fbe98a", "#fdf0a8"];
+
+  function preparar() {
+    const caja = canvas.getBoundingClientRect();
+    const W = caja.width, H = caja.height;
+    if (!W || !H) return;
+    anchoPrevio = W;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.lineCap = "round"; ctx.lineJoin = "round";
+
+    const r = azar(9102026);
+    const cielo = H * 0.5;                       // franja donde la pintura va completa
+    const S = Math.min(W, cielo * 1.25);         // escala de los remolinos
+    const u = Math.max(1, Math.min(W / 390, 2.3));
+
+    const remolinos = [
+      { x: W * 0.40, y: cielo * 0.50, r: S * 0.27, s: 1 },
+      { x: W * 0.66, y: cielo * 0.66, r: S * 0.17, s: -1 },
     ];
-    dots.forEach(([x, y, d], idx) => {
-      const dot = document.createElement('span');
-      dot.className = 'spray-dot';
-      dot.style.left = `${x}%`;
-      dot.style.top = `${y}%`;
-      dot.style.setProperty('--dot', `${Math.max(4, Math.round(d * scale))}px`);
-      dot.style.opacity = `${0.72 + (idx % 3) * .1}`;
-      bloom.appendChild(dot);
-    });
+    const astros = [
+      { x: W * 0.84, y: cielo * 0.17, r: S * 0.105 },  // la luna
+      { x: W * 0.12, y: cielo * 0.14, r: S * 0.055 },
+      { x: W * 0.30, y: cielo * 0.10, r: S * 0.040 },
+      { x: W * 0.56, y: cielo * 0.19, r: S * 0.050 },
+      { x: W * 0.09, y: cielo * 0.50, r: S * 0.045 },
+      { x: W * 0.90, y: cielo * 0.52, r: S * 0.050 },
+      { x: W * 0.20, y: cielo * 0.84, r: S * 0.042 },
+      { x: W * 0.82, y: cielo * 0.90, r: S * 0.038 },
+    ];
+
+    function campo(x, y) {
+      let vx = 1, vy = 0.38 * Math.sin(x * 0.0065 / u + y * 0.004) + 0.22 * Math.sin(y * 0.011 / u);
+      let giro = 0, brillo = 0, cerca = 9;
+      for (const v of remolinos) {
+        const dx = x - v.x, dy = y - v.y, d = Math.hypot(dx, dy) + 0.001;
+        const w = Math.exp(-(d * d) / (2 * v.r * v.r)) * 3.4;
+        vx += (-dy / d) * w * v.s - (dx / d) * w * 0.22;
+        vy += (dx / d) * w * v.s - (dy / d) * w * 0.22;
+        // bandas claras que dan vueltas dentro del remolino
+        giro = Math.max(giro, w / 3.4 * (0.55 + 0.45 * Math.sin(d / v.r * 9)));
+      }
+      for (const a of astros) {
+        const dx = x - a.x, dy = y - a.y, d = Math.hypot(dx, dy) + 0.001;
+        const w = Math.exp(-(d * d) / (2 * a.r * a.r)) * 7;
+        vx += (-dy / d) * w; vy += (dx / d) * w;
+        brillo = Math.max(brillo, Math.exp(-(d * d) / (2 * (a.r * 0.8) * (a.r * 0.8))));
+        cerca = Math.min(cerca, d / a.r);
+      }
+      return { ang: Math.atan2(vy, vx), giro, brillo, cerca };
+    }
+
+    function desvanecer(y) {
+      const t = y / H;
+      if (t < 0.46) return 1;
+      if (t < 0.72) return 1 - (t - 0.46) / 0.26 * 0.86;
+      return Math.max(0, 0.14 * (1 - (t - 0.72) / 0.28));
+    }
+
+    const total = Math.round((W * H) / (36 * u));
+    const paso = 3 * Math.pow(u, 0.6);
+    trazos = [];
+    for (let i = 0; i < total; i++) {
+      let x = r() * W, y = r() * H;
+      const f0 = campo(x, y);
+      let color, orden = r();
+      if (r() < f0.brillo * 1.25) {
+        color = f0.cerca < 0.42 ? elegir(r, LUZ) : elegir(r, ORO);
+        orden += 0.75;                               // las estrellas se encienden al final
+      } else if (r() < f0.giro * 0.75) {
+        color = elegir(r, AZUL_CLARO); orden += 0.3;
+      } else {
+        color = r() < 0.36 ? elegir(r, AZUL_MEDIO) : elegir(r, AZUL_HONDO);
+      }
+      const n = 4 + Math.floor(r() * 9);
+      const pts = [x, y];
+      for (let k = 0; k < n; k++) {
+        const a = campo(x, y).ang;
+        x += Math.cos(a) * paso; y += Math.sin(a) * paso;
+        pts.push(x, y);
+      }
+      trazos.push({ pts, color, w: (1.7 + r() * 2.6) * Math.sqrt(u), a: (0.55 + r() * 0.4) * desvanecer(pts[1]), orden });
+    }
+    trazos.sort((p, q) => p.orden - q.orden);
+    idx = 0;
+    porFrame = Math.ceil(trazos.length / 300);       // ~5 s a 60 fps
   }
 
-  flower.appendChild(bloom);
-  flowers.appendChild(flower);
-}
-
-function buildWildBouquet() {
-  flowers.innerHTML = '';
-
-  // Capa trasera: flores pequeñas y ramas para que parezca un ramo silvestre,
-  // no una fila de girasoles perfectos.
-  const wild = [
-    ['spray', 7, 62, 300, -14, .02, null, null, '#fff4c4'],
-    ['daisy', 12, 42, 270, -11, .06, '#f7ca2a', '#fff0a1'],
-    ['spray', 17, 72, 350, -10, .10, null, null, '#ffe06a'],
-    ['daisy', 22, 48, 315, -8, .14, '#fff0ad', '#fffdf0'],
-    ['spray', 27, 66, 390, -7, .18, null, null, '#fff0a8'],
-    ['daisy', 32, 44, 285, -5, .22, '#f6d032', '#fff2a0'],
-    ['spray', 37, 76, 365, -4, .26, null, null, '#f4d65f'],
-    ['daisy', 42, 52, 330, -2, .30, '#fff5c6', '#ffffff'],
-    ['spray', 47, 68, 405, -1, .34, null, null, '#ffe68c'],
-    ['daisy', 52, 46, 300, 1, .38, '#f8cc27', '#fff2a4'],
-    ['spray', 57, 78, 385, 3, .42, null, null, '#fff3bd'],
-    ['daisy', 62, 54, 335, 4, .46, '#fff0a0', '#ffffff'],
-    ['spray', 67, 70, 400, 5, .50, null, null, '#f5d75f'],
-    ['daisy', 72, 46, 295, 7, .54, '#ffd83f', '#fff3aa'],
-    ['spray', 77, 78, 365, 8, .58, null, null, '#ffe998'],
-    ['daisy', 82, 50, 325, 9, .62, '#fff5c8', '#ffffff'],
-    ['spray', 87, 68, 345, 11, .66, null, null, '#f7d95f'],
-    ['daisy', 92, 42, 275, 12, .70, '#f7c92c', '#fff0a0'],
-    ['spray', 96, 58, 305, 14, .74, null, null, '#fff3bd'],
-  ];
-  wild.forEach(s => baseFlower({ type:s[0], left:s[1], size:s[2], height:s[3], tilt:s[4], delay:s[5], color:s[6], light:s[7], spray:s[8] }));
-
-  // Capa media: flores de jardín de distintos tamaños y alturas.
-  const gardenFlowers = [
-    [15, 58, 315, -10, .24, '#ffd943', '#fff2a6'],
-    [25, 64, 350, -7, .31, '#fff1ad', '#fffef3'],
-    [35, 56, 300, -4, .38, '#f6cc31', '#fff1a0'],
-    [45, 68, 370, -1, .45, '#fff4c3', '#ffffff'],
-    [55, 58, 310, 2, .52, '#ffd43a', '#fff1a0'],
-    [65, 64, 360, 5, .59, '#fff0a8', '#fffdf0'],
-    [75, 56, 315, 7, .66, '#f7c92c', '#fff0a0'],
-    [85, 62, 345, 10, .73, '#fff5c9', '#ffffff'],
-  ];
-  gardenFlowers.forEach(s => baseFlower({ type:'daisy', left:s[0], size:s[1], height:s[2], tilt:s[3], delay:s[4], color:s[5], light:s[6] }));
-
-  // Protagonistas. Los exteriores son más pequeños para que el ramo no se corte en móvil.
-  const sunflowers = [
-    [12, 72, 310, -11, .40, '#ffd633'],
-    [22, 90, 365, -8, .48, '#ffca24'],
-    [34, 104, 410, -5, .56, '#ffe05d'],
-    [46, 116, 445, -2, .64, '#ffc928'],
-    [58, 108, 420, 2, .72, '#ffd940'],
-    [70, 96, 385, 5, .80, '#ffca22'],
-    [81, 86, 350, 8, .88, '#ffe057'],
-    [90, 70, 305, 11, .96, '#ffc51c'],
-  ];
-  sunflowers.forEach(s => baseFlower({ type:'sunflower', left:s[0], size:s[1], height:s[2], tilt:s[3], delay:s[4], color:s[5] }));
-}
-
-function showMessage(text) {
-  messageBox.textContent = text;
-  messageBox.classList.remove('hidden');
-}
-
-function releaseKisses() {
-  kissLayer.innerHTML = '';
-  for (let i = 0; i < 37; i++) {
-    const kiss = document.createElement('span');
-    kiss.className = 'kiss';
-    kiss.textContent = i % 5 === 0 ? '❤️' : '💋';
-    kiss.style.setProperty('--x', `${Math.random() * 96}%`);
-    kiss.style.setProperty('--dx', `${-90 + Math.random() * 180}px`);
-    kiss.style.setProperty('--rot', `${-60 + Math.random() * 120}deg`);
-    kiss.style.animationDelay = `${Math.random() * .8}s`;
-    kissLayer.appendChild(kiss);
+  function pintar(hasta) {
+    for (; idx < hasta && idx < trazos.length; idx++) {
+      const t = trazos[idx];
+      ctx.globalAlpha = t.a; ctx.strokeStyle = t.color; ctx.lineWidth = t.w;
+      ctx.beginPath(); ctx.moveTo(t.pts[0], t.pts[1]);
+      for (let k = 2; k < t.pts.length; k += 2) ctx.lineTo(t.pts[k], t.pts[k + 1]);
+      ctx.stroke();
+    }
   }
-  showMessage('37 besos para ti Fer. ❤️');
-}
+  function cuadro() {
+    pintar(idx + porFrame);
+    if (idx < trazos.length) raf = requestAnimationFrame(cuadro);
+  }
+  function empezar() {
+    if (empezo) return;
+    empezo = true;
+    if (reduce) pintar(trazos.length); else raf = requestAnimationFrame(cuadro);
+  }
 
-function applyCaptions() {
-  document.getElementById('caption1').textContent = CONFIG.captions[0];
-  document.getElementById('caption2').textContent = CONFIG.captions[1];
-  document.getElementById('caption3').textContent = CONFIG.captions[2];
-}
+  preparar();
+  if ("IntersectionObserver" in window) {
+    const ojo = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) { empezar(); ojo.disconnect(); }
+    }, { threshold: 0.1 });
+    ojo.observe(canvas);
+  } else { empezar(); }
 
-startBtn.addEventListener('click', () => {
-  messageIndex = 0;
-  messageBox.classList.add('hidden');
-  buildWildBouquet();
-  goTo('garden');
-});
-
-starBtn.addEventListener('click', () => {
-  showMessage(CONFIG.starMessages[messageIndex % CONFIG.starMessages.length]);
-  messageIndex++;
-});
-
-kissBtn.addEventListener('click', releaseKisses);
-memoriesBtn.addEventListener('click', () => goTo('memories'));
-poemBtn.addEventListener('click', () => goTo('poem'));
-finalBtn.addEventListener('click', () => goTo('final'));
-replayBtn.addEventListener('click', () => {
-  messageIndex = 0;
-  buildWildBouquet();
-  goTo('garden');
-});
-
-let resizeTimer;
-window.addEventListener('resize', () => {
-  clearTimeout(resizeTimer);
-  resizeTimer = setTimeout(() => {
-    if (!screens.garden.classList.contains('hidden')) buildWildBouquet();
-  }, 180);
-});
-
-makeStars();
-applyCaptions();
+  // Si gira el teléfono o cambia el ancho, se vuelve a pintar completo (sin animación)
+  let espera = 0;
+  window.addEventListener("resize", () => {
+    clearTimeout(espera);
+    espera = setTimeout(() => {
+      if (Math.abs(canvas.getBoundingClientRect().width - anchoPrevio) < 2) return;
+      cancelAnimationFrame(raf);
+      preparar();
+      if (empezo) pintar(trazos.length);
+    }, 200);
+  });
+})();

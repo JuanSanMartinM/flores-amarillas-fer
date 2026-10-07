@@ -1,0 +1,4 @@
+Tipografía: Lora — Copyright 2011 The Lora Project Authors
+(https://github.com/cyrealtype/Lora-Cyrillic), con Reserved Font Name "Lora".
+Licencia: SIL Open Font License, Version 1.1 — https://scripts.sil.org/OFL
+Los archivos .woff de esta carpeta son un recorte (solo caracteres latinos) de la fuente original.

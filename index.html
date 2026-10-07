@@ -1,113 +1,113 @@
 <!doctype html>
-<html lang="es-MX">
+<html lang="es">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#08182a" />
-  <meta name="description" content="Flores amarillas para Fer" />
-  <title>Flores amarillas para Fer 🌻</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#071126">
+<meta name="robots" content="noindex,nofollow">
+<title>Entre tantas estrellas</title>
+<meta property="og:title" content="Entre tantas estrellas">
+<meta property="og:description" content="Para Fer.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 24 24'%3E%3Crect x='-12' y='-12' width='24' height='24' rx='5' fill='%23071126'/%3E%3Cpath fill='%23f2d06c' d='M0-9 2-2 9 0 2 2 0 9-2 2-9 0-2-2Z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <main class="app" aria-live="polite">
-    <div class="sky-stars" id="skyStars" aria-hidden="true"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="astro" viewBox="-10 -10 20 20" overflow="visible"><path d="M0-10 2.1-2.1 10 0 2.1 2.1 0 10-2.1 2.1-10 0-2.1-2.1Z"/></symbol>
+</svg>
+<main>
 
-    <section class="hero" id="hero">
-      <div class="moon" aria-hidden="true"></div>
-      <div class="hero-card glass">
-        <p class="eyebrow">21 · 09</p>
-        <h1>Para Fer</h1>
-        <p class="lead">No podía dejar que llegara el 21 sin darte flores amarillas…</p>
-        <button class="primary" id="startBtn">pero estas tenían que ser un poquito más mías 🌻</button>
-      </div>
-      <p class="hint">Hazlo despacito. Hay detalles escondidos ✨</p>
-    </section>
+<section class="hero noche">
+  <div class="stars" aria-hidden="true"></div>
+  <div class="shooting-star" aria-hidden="true"></div>
+  <p class="eyebrow">9 de octubre de 2026</p>
+  <h1>Entre tantas personas, <span>qué bonito fue encontrarte a ti.</span></h1>
+  <p class="sub">Hay encuentros que parecen casualidad. Y luego estás tú.</p>
+  <a class="scroll-btn" href="#story" aria-label="Seguir leyendo">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+  </a>
+</section>
 
-    <section class="garden hidden" id="garden">
-      <div class="section-card glass intro-card">
-        <p class="eyebrow">Un ramo hecho por mí.</p>
-        <h2>Para mi mujer hecha de estrellas.</h2>
-        <p>Porque desde que llegaste, mis días tienen un poquito más de luz, calorcito y paz.</p>
-      </div>
+<section id="story" class="cream">
+  <div class="card">
+    <p class="eyebrow">Para Fer</p>
+    <h2>Hay personas que llegan y cambian el cielo.</h2>
+    <p>Antes de conocerte, mi vida ya estaba llena de cosas. Pero contigo aparecieron colores que no sabía que me hacían falta.</p>
+    <p>Y todavía me parece increíble que, entre tanta gente, tantos días y tantos caminos, nuestros caminos hayan terminado cruzándose.</p>
+  </div>
+</section>
 
-      <div class="bouquet-wrap" aria-label="Ramo virtual silvestre de flores amarillas">
-        <div class="bouquet-glow" aria-hidden="true"></div>
-        <div class="flowers" id="flowers"></div>
-        <div class="ribbon" aria-hidden="true"><span></span></div>
-      </div>
+<section class="constellation">
+  <div class="stars" aria-hidden="true"></div>
+  <!-- Para mover una estrella cambia su translate(x y); las líneas van de estrella a estrella en el mismo orden -->
+  <svg class="mapa" viewBox="0 0 340 380" role="img" aria-label="Una constelación que une Acapulco, 37 besos, las llamadas y tú y yo">
+    <path class="hilo" style="--d:.4s"  pathLength="1" d="M69.7 62.7 L256.3 105.3"/>
+    <path class="hilo" style="--d:1.5s" pathLength="1" d="M258.6 115.5 L129.4 218.5"/>
+    <path class="hilo" style="--d:2.6s" pathLength="1" d="M129.8 232.9 L220.5 297"/>
+    <g class="punto" style="--d:0s"   transform="translate(58 60)"><use href="#astro" x="-8" y="-8" width="16" height="16"/><text y="30">Acapulco</text></g>
+    <g class="punto" style="--d:1.2s" transform="translate(268 108)"><use href="#astro" x="-8" y="-8" width="16" height="16"/><text y="30">Daily chats</text></g>
+    <g class="punto" style="--d:2.3s" transform="translate(120 226)"><use href="#astro" x="-8" y="-8" width="16" height="16"/><text class="izq" x="-17" y="5">las llamadas</text></g>
+    <g class="punto final" style="--d:3.4s" transform="translate(236 308)"><use href="#astro" x="-13" y="-13" width="26" height="26"/><text y="40">tú y yo</text></g>
+  </svg>
+  <p class="pie">Pequeñas cosas que terminaron formando algo enorme.</p>
+</section>
 
-      <div class="actions glass compact">
-        <button class="secondary" id="starBtn">Toca una estrella ✨</button>
-        <button class="secondary" id="kissBtn">37 besos</button>
-      </div>
+<section class="cream photos">
+  <p class="eyebrow">Así te veo yo</p>
+  <h2>Mis momentos favoritos son los que pude guardar contigo.</h2>
+  <div class="gallery">
+    <figure><img src="fotos/foto-1.jpg" alt="Fer" loading="lazy"></figure>
+    <figure><img src="fotos/foto-2.jpg" alt="Fer en una date" loading="lazy"></figure>
+    <figure><img src="fotos/foto-3.jpg" alt="Nosotros" loading="lazy"></figure>
+  </div>
+</section>
 
-      <div class="message glass compact hidden" id="messageBox" role="status"></div>
+<section class="paper-section">
+  <article class="paper">
+    <p class="eyebrow">Lo que no quería dejar sin decir</p>
+    <h2>Mi mujer hecha de estrellas</h2>
+    <p>Hay algo en ti que siempre me ha hecho pensar en la luz.</p>
+    <p>No porque seas perfecta, sino porque incluso cuando estás cansada, sensible o pasando por un día difícil, sigues teniendo una forma muy tuya de iluminar los lugares y a las personas que quieres.</p>
+    <p>Y quizá por eso esta noche tiene tanto sentido para mí: porque entre millones de personas, tuve la suerte de encontrarte.</p>
+    <p class="signature">— Dani</p>
+  </article>
+</section>
 
-      <button class="final-btn" id="memoriesBtn">Seguir 💛</button>
-    </section>
+<section class="vangogh" id="poema">
+  <canvas class="sky-canvas" aria-hidden="true"></canvas>
+  <div class="sky-space" aria-hidden="true"></div>
+  <div class="vg-head">
+    <p class="eyebrow">Un pedacito de mí</p>
+    <h2>Mi poema para ti</h2>
+  </div>
+  <div class="verses">
+    <p class="verse">Unos pinceles plasmaron la belleza de una noche estrellada en un lienzo; un viaje me mostró la belleza de la vida en ti.</p>
+    <svg class="camino" viewBox="0 0 80 100" aria-hidden="true"><path pathLength="1" d="M40 4 C 78 26, 2 52, 40 96"/></svg>
+    <p class="verse">Dicen que la vida es un viaje, y yo puedo decir que uno cambió la mía.</p>
+    <svg class="camino" viewBox="0 0 80 100" aria-hidden="true"><path pathLength="1" d="M40 4 C 2 26, 78 52, 40 96"/></svg>
+    <p class="verse">Curiosos son los caminos que recorremos: caóticos, impredecibles, y aun así hermosos.</p>
+    <svg class="camino" viewBox="0 0 80 100" aria-hidden="true"><path pathLength="1" d="M40 4 C 78 26, 2 52, 40 96"/></svg>
+    <p class="verse">Y por raro que parezca, me atrevería a caminar por cualquiera de ellos, siempre y cuando no me sueltes de la mano.</p>
+    <svg class="juntos" viewBox="0 0 120 44" aria-hidden="true">
+      <path class="lazo" pathLength="1" d="M40 24 Q 60 38 80 24"/>
+      <path class="astro" d="M40 8 L43.4 20.6 L56 24 L43.4 27.4 L40 40 L36.6 27.4 L24 24 L36.6 20.6 Z"/>
+      <path class="astro" d="M80 8 L83.4 20.6 L96 24 L83.4 27.4 L80 40 L76.6 27.4 L64 24 L76.6 20.6 Z"/>
+    </svg>
+  </div>
+</section>
 
-    <section class="memories hidden" id="memories">
-      <div class="section-card glass">
-        <p class="eyebrow">Un poquito de nosotros</p>
-        <h2>Mis días favoritos también tienen tu cara.</h2>
-        <p class="soft">Guardé aquí tres pedacitos de nosotros.</p>
-      </div>
+<section class="ending noche">
+  <div class="stars" aria-hidden="true"></div>
+  <div class="end-content">
+    <svg class="big-star" viewBox="-10 -10 20 20" aria-hidden="true"><use href="#astro" x="-10" y="-10" width="20" height="20"/></svg>
+    <p>Hay cosas que prefiero no decirte <br>por una pantalla.</p>
+    <p class="small">Esta siguiente quiero preguntártela <br>mirándote a los ojos.</p>
+    <div class="kisses">37 × 1,000,000</div>
+    <p class="tiny">besitos pendientes</p>
+  </div>
+</section>
 
-      <div class="photo-grid">
-        <figure class="polaroid tilt-left">
-          <img src="fotos/foto-1.jpg" alt="Foto de Dani y Fer 1" loading="lazy" />
-          <figcaption id="caption1">Donde todo empezó a sentirse especial.</figcaption>
-        </figure>
-        <figure class="polaroid tilt-right">
-          <img src="fotos/foto-2.jpg" alt="Foto de Dani y Fer 2" loading="lazy" />
-          <figcaption id="caption2">Contigo, hasta lo cotidiano se siente bonito.</figcaption>
-        </figure>
-        <figure class="polaroid tilt-left-small">
-          <img src="fotos/foto-3.jpg" alt="Foto de Dani y Fer 3" loading="lazy" />
-          <figcaption id="caption3">Y quiero seguir haciendo recuerdos contigo.</figcaption>
-        </figure>
-      </div>
-
-      <button class="final-btn" id="poemBtn">Hay algo que escribí para ti</button>
-    </section>
-
-    <section class="poem-section hidden" id="poemSection">
-      <article class="poem-card glass">
-        <p class="eyebrow">Para Fer</p>
-        <h2>Eres la mujer hecha de estrellas.</h2>
-        <div class="poem" id="poemText">
-          <p>Unos pinceles plasmaron la belleza de una noche estrellada en un lienzo; un viaje me mostró la belleza de la vida en ti.</p>
-          <p>Dicen que la vida es un viaje, y yo puedo decir que uno cambió la mía.</p>
-          <p>Curiosos son los caminos que recorremos: caóticos, impredecibles, y aun así hermosos.</p>
-          <p>Y por raro que parezca, me atrevería a caminar por cualquiera de ellos, siempre y cuando no me sueltes de la mano.</p>
-        </div>
-        <p class="signature">— Dani</p>
-      </article>
-
-      <button class="final-btn" id="finalBtn">Una última cosita</button>
-    </section>
-
-    <section class="final hidden" id="final">
-      <div class="final-card glass">
-        <div class="tiny-flower" aria-hidden="true">🌻</div>
-        <p class="eyebrow">Todavía falta algo</p>
-        <h2>Gracias por llegar a mi vida.</h2>
-        <p>
-          No sé cuántas flores voy a darte con el tiempo, pero espero que cada una te recuerde lo mucho que te quiero,
-          lo feliz que me hace compartir mi vida contigo y lo bonito que es encontrarte en mis días.
-        </p>
-        <p class="closing-line">Y todavía hay algo que quiero preguntarte… pero eso prefiero decírtelo mirándote a los ojos. ❤️</p>
-        <p class="signature">— Dani</p>
-        <button class="primary" id="replayBtn">Volver a florecer 🌻</button>
-      </div>
-    </section>
-
-    <div class="kiss-layer" id="kissLayer" aria-hidden="true"></div>
-  </main>
-
-  <script src="script.js"></script>
+</main>
+<script src="script.js"></script>
 </body>
 </html>
