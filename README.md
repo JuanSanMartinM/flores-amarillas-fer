@@ -30,6 +30,6 @@ Está en la carpeta `rinconcito` y se entra por la puerta que va después del ca
 
 Cada tarjeta del día 9 arma un ramo al abrirse, con las flores de los ramos que le gustan a Fer. En `meses.js`, `ramo:` dice cuál le toca a cada mes: `gerberas`, `lirios`, `jarron`, `rosas`, `navidad`, `primavera`, `nocheEstrellada`, `silvestre`, `girasoles`, `amarillo` o `amarilloLirios` (los amarillos van en marzo y septiembre). Las recetas están en ese mismo archivo.
 
-## Modo prueba
+## Candados y modo prueba
 
 `candado.js` controla todos los candados. Con `MODO_PRUEBA = true` todo se ve abierto para cualquiera; con `false`, cada cosa se abre en su fecha. El modo prueba se apaga solo el 24 de diciembre de 2026 a las 00:00.
