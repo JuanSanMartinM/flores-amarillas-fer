@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es-MX"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>El rinconcito de Fer</title>
+<meta name="claude:search" content="Un rincón de descanso con diez juegos tranquilos para tocar con el dedo: squishies, burbujitas de plástico, arena, constelaciones, estanque, medusas, dibujos para colorear, un cuartito para decorar, un yorkie para consentir y un mensajito. Sin puntos, tiempo ni rachas. Cielo nocturno pintado a pinceladas con gerberas rosas. Fidget toys, relaxing games, bubble wrap, virtual pet.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Grandstander:wght@500;700&display=swap">
+<style>
+/* Noche cobalto + gerbera rosa + mantequilla. Una sola paleta en ambos temas. */
+:root{color-scheme:dark;--noche:#1a2f7a;--hondo:#101d52;--rosa:#ff8db4;--fucsia:#e0407d;--mante:#ffd66b;--crema:#fff6e4;--tinta:#1b1a45}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--noche)}
+body{color:var(--crema);font:17px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:Grandstander,ui-rounded,system-ui,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+:focus-visible{outline:3px solid var(--mante);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* Inicio */
+.hero{position:relative}.hero canvas{display:block;width:100%;height:clamp(250px,46vh,480px);background:#2447a6}
+.top{position:absolute;top:12px;right:12px;display:flex;gap:8px}
+.pill{min-height:44px;padding:0 16px;border-radius:22px;background:var(--hondo);color:var(--crema);font-weight:600}
+.volver{display:inline-flex;align-items:center;text-decoration:none}
+.in{max-width:1080px;margin:auto;padding:0 20px}
+.intro{padding-block:22px 34px;display:grid;gap:22px}
+h1{font-size:clamp(36px,10vw,52px)}.intro p{margin:10px 0 0;font-size:18px}
+.atajos{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.atajos button{min-height:56px;padding:8px 20px;border-radius:28px;background:var(--crema);color:var(--tinta);font-weight:600;text-align:left}
+.atajos button:active,.ficha:active{transform:scale(.97)}
+.sec{padding-block:36px 40px}.sec h2{font-size:32px}.sec p{margin:6px 0 20px}
+.s1{background:var(--rosa);color:var(--tinta)}.s2{background:#2f5cc4}.s3{background:var(--mante);color:var(--tinta)}.s4{background:#ffdbe6;color:var(--tinta)}
+.fichas{display:grid;gap:18px 12px;grid-template-columns:repeat(3,minmax(0,220px))}
+.sec.par .fichas{grid-template-columns:repeat(2,minmax(0,220px))}
+.ficha{padding:0;text-align:center;font-weight:600;line-height:1.25;transition:transform .15s}
+.ficha svg{display:block;width:100%;border-radius:26px;margin-bottom:8px}
+.oir{display:flex;align-items:center;gap:12px;margin-top:16px}.oir small{font-size:15px}
+.sonido{flex:none;white-space:nowrap;display:inline-flex;align-items:center;gap:8px}.sonido[aria-pressed=true]{background:var(--mante);color:var(--tinta)}
+.barra .redondo{width:44px;padding:0;display:grid;place-items:center}.barra .redondo[aria-pressed=true]{background:var(--mante);color:var(--tinta)}
+/* Juegos */
+.juego{position:fixed;inset:0;display:flex;flex-direction:column;background:var(--hondo);overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.barra{display:flex;align-items:center;gap:8px;padding:8px 12px}
+.barra h2{flex:1;font-size:21px;text-align:center;line-height:1.1}
+.barra .pill{background:var(--noche);padding:0 14px}
+.zona{flex:1;position:relative;overflow:hidden}
+.zona>canvas,.zona>svg{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}
+.pista{position:absolute;left:16px;right:16px;bottom:12px;text-align:center;margin:0;pointer-events:none;font-size:15px}
+.pista span{background:var(--hondo);padding:6px 14px;border-radius:16px;display:inline-block}
+.charola{padding:10px 12px 14px;display:grid;gap:10px;background:var(--noche)}
+.fila{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:3px}.fila::-webkit-scrollbar{display:none}
+.fila>*{flex:none}.fila>:first-child{margin-left:auto}.fila>:last-child{margin-right:auto}
+.op{min-height:44px;min-width:44px;padding:0 15px;border-radius:22px;background:#2b459f;font-weight:600;font-size:16px}
+.op[aria-pressed=true]{background:var(--mante);color:var(--tinta)}.op:disabled{opacity:.45}
+.color{width:44px;height:44px;border-radius:50%;border:3px solid var(--noche);box-shadow:0 0 0 2px #ffffff40}
+.color[aria-pressed=true]{box-shadow:0 0 0 3px var(--crema)}
+.cosa{width:68px;height:68px;border-radius:18px;background:#2b459f;padding:4px}.cosa svg{width:100%;height:100%;display:block}
+.nombre{height:44px;width:190px;border-radius:22px;border:0;background:var(--crema);color:var(--tinta);font:600 16px Figtree,sans-serif;text-align:center;padding:0 12px}
+/* Capas */
+.velo{position:fixed;inset:0;background:#0b1440d9;display:grid;place-items:end center;z-index:5}
+.hoja{width:min(100%,460px);background:var(--crema);color:var(--tinta);border-radius:28px 28px 0 0;padding:24px 22px 28px}
+@media(min-width:600px){.velo{place-items:center}.hoja{border-radius:28px}}
+.hoja h2{font-size:26px;margin-bottom:8px}
+.ajuste{display:flex;width:100%;align-items:center;justify-content:space-between;gap:16px;min-height:60px;text-align:left;padding:6px 0}
+.ajuste small{display:block;font-size:14px;line-height:1.35;color:#55537c}
+.sw{flex:none;width:54px;height:32px;border-radius:16px;background:#a9a5bd;position:relative;transition:background .2s}
+.sw::after{content:"";position:absolute;width:26px;height:26px;left:3px;top:3px;border-radius:50%;background:#fff;transition:left .2s}
+[aria-checked=true] .sw{background:var(--fucsia)}[aria-checked=true] .sw::after{left:25px}
+.volumen{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:56px}.volumen input{flex:1;max-width:230px;height:44px;accent-color:var(--fucsia)}
+.hoja .pill{width:100%;margin-top:14px}
+.adios{position:fixed;inset:0;z-index:9;background:#0c1640;display:grid;place-content:center;justify-items:center;text-align:center;gap:14px;padding:24px}
+.adios p{margin:0 0 12px}
+.carta{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;padding:20px;gap:20px;overflow:auto;background:#ffdbe6;color:var(--tinta);text-align:center}
+.sobre{padding:0;width:min(76vw,300px)}.sobre svg{display:block;width:100%}
+.papel{background:#fffdf6;border-radius:8px;padding:34px 26px;max-width:420px;font:500 23px/1.4 Grandstander,ui-rounded,sans-serif;box-shadow:0 10px 0 #f3a9c0;animation:sube .5s ease-out}
+@keyframes sube{from{transform:translateY(60px);opacity:0}}
+.ficha small{display:block;font-weight:400;font-size:13px;opacity:.85;margin-top:2px}
+.ficha:disabled{cursor:default;transform:none}.ficha:disabled svg{filter:saturate(.35) brightness(.85)}
+</style></head><body>
+<div id="root"><main><div class="intro in"><div><h1>El rinconcito de Fer</h1></div></div></main></div>
+<script src="lib/react.js"></script>
+<script src="lib/react-dom.js"></script>
+<script src="lib/htm.js"></script>
+<script src="../candado.js"></script>
+<script src="js/mensajes.js"></script>
+<script src="js/base.js"></script>
+<script src="js/asmr.js"></script>
+<script src="js/squishy.js"></script>
+<script src="js/tactiles.js"></script>
+<script src="js/magico.js"></script>
+<script src="js/crear.js"></script>
+<script src="js/coquito.js"></script>
+<script src="js/app.js"></script>
+</body></html>

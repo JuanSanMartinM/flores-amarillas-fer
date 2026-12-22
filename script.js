@@ -179,3 +179,95 @@ document.addEventListener("DOMContentLoaded", () => {
     }, 200);
   });
 })();
+
+/* ───────── Capítulos: se abren según la fecha (hora de CDMX, UTC-6) ─────────
+   Un .capitulo con data-unlock="AAAA-MM-DD" queda sellado hasta ese día a las 00:00.
+   Si tiene data-contenido, ese archivo se carga al abrirse.
+   Para revisar todo antes de tiempo, agrega ?preview al enlace. */
+(function () {
+  const vistaPrevia = window.TODO_ABIERTO; // ver candado.js
+  const ahora = Date.now();
+  const dia = 86400000;
+
+  document.querySelectorAll(".capitulo[data-unlock]").forEach((cap) => {
+    const [y, m, d] = cap.dataset.unlock.split("-").map(Number);
+    const abre = Date.UTC(y, m - 1, d, 6); // 00:00 en CDMX
+    const faltan = Math.ceil((abre - ahora) / dia);
+
+    if (!vistaPrevia && ahora < abre) {
+      cap.classList.add("sellado");
+      const numero = cap.querySelector("[data-countdown]");
+      const etiqueta = cap.querySelector("[data-label]");
+      if (numero) numero.textContent = Math.max(1, faltan);
+      if (etiqueta) etiqueta.textContent = faltan <= 1 ? "día" : "días";
+      return;
+    }
+
+    cap.classList.remove("bloqueado", "sellado");
+    cap.classList.add("abierto");
+    const sello = cap.querySelector(".sello-bloqueo");
+    if (sello) sello.remove();
+    if (cap.dataset.contenido) {
+      const s = document.createElement("script");
+      s.src = cap.dataset.contenido;
+      document.body.appendChild(s);
+    }
+  });
+
+  // Aparecer al hacer scroll
+  const reveal = new IntersectionObserver((entradas) => {
+    entradas.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); reveal.unobserve(e.target); } });
+  }, { threshold: 0.2 });
+  document.querySelectorAll("[data-reveal]").forEach((el) => reveal.observe(el));
+
+  // Barra superior: capítulo actual y progreso de lectura
+  const barraCap = document.getElementById("barra-cap");
+  const capitulos = document.querySelectorAll(".capitulo");
+  const vigilar = new IntersectionObserver((entradas) => {
+    entradas.forEach((e) => {
+      if (!e.isIntersecting || !barraCap) return;
+      const c = e.target;
+      const estado = c.classList.contains("sellado") ? " · sellado" : c.classList.contains("bloqueado") ? " · sellado" : c.classList.contains("abierto") && !c.id.startsWith("cap1") ? " · abierto" : " · cerrado";
+      barraCap.textContent = c.dataset.capLabel + estado;
+    });
+  }, { rootMargin: "-45% 0px -45% 0px" });
+  capitulos.forEach((c) => vigilar.observe(c));
+
+  const barra = document.querySelector(".barra");
+  window.addEventListener("scroll", () => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    const p = max > 0 ? scrollY / max : 0;
+    document.documentElement.style.setProperty("--p", p.toFixed(4));
+    if (barra) barra.classList.toggle("compacta", scrollY > 80);
+  }, { passive: true });
+})();
+
+/* ───────── Ajustes v2: hito de la línea de tiempo y respaldo si no carga GSAP ───────── */
+(function () {
+  const vistaPrevia = window.TODO_ABIERTO; // ver candado.js
+  document.querySelectorAll(".hito[data-unlock]").forEach((h) => {
+    const [y, m, d] = h.dataset.unlock.split("-").map(Number);
+    const abre = Date.UTC(y, m - 1, d, 6);
+    const estado = h.querySelector("[data-estado]");
+    if (vistaPrevia || Date.now() >= abre) {
+      h.classList.remove("sellado");
+      if (estado) estado.textContent = "Abierto";
+    } else if (estado) {
+      estado.textContent = "Sellado hasta el 24 de diciembre";
+    }
+  });
+  // Si no cargó GSAP, la cortina de inicio no debe quedarse para siempre
+  setTimeout(() => { if (!window.gsap) document.querySelector(".intro")?.remove(); }, 1500);
+})();
+
+/* ───────── El rinconcito: conserva ?preview al entrar y, al volver, regresa a su puerta ───────── */
+(function () {
+  const entrar = document.querySelector(".entrar");
+  if (entrar && new URLSearchParams(location.search).has("preview")) entrar.href += "?preview";
+  if (location.hash !== "#rinconcito") return;
+  document.querySelector(".intro")?.remove();
+  // Espera a que la línea de tiempo se acomode; antes de eso la posición cambia
+  window.addEventListener("load", () => setTimeout(() => {
+    document.getElementById("rinconcito").scrollIntoView({ behavior: "instant" });
+  }, 400));
+})();

@@ -104,6 +104,24 @@ p{text-wrap:pretty}
 .kisses{margin-top:60px;font-size:clamp(1.8rem,6.5vw,3rem);color:var(--oro)}
 .ending .tiny{font-size:1rem;font-style:italic;color:#9aa5bd;margin-top:2px}
 
+/* ───────── Cuenta regresiva para Navidad y Año Nuevo ───────── */
+.cuenta-navidad{min-height:70svh;padding:80px 22px}
+.cuenta-navidad .eyebrow{margin-bottom:6px}
+.cn-dias{margin:6px 0 8px!important;font-size:clamp(2.6rem,11vw,5rem);line-height:1;color:var(--oro);font-style:italic}
+.cn-dias span[data-countdown]{font-size:1.2em}
+.cuenta-navidad .small{font-size:1.15rem;color:#cdd3df;margin-top:14px}
+
+/* ───────── Navidad y Año Nuevo (se muestra el 24 de diciembre) ───────── */
+.navidad{position:relative;overflow:hidden;padding:88px 22px;text-align:center;color:var(--luz);
+  background:radial-gradient(ellipse 80% 55% at 50% 0%,#17386b 0,transparent 70%),linear-gradient(180deg,#0b1838,var(--noche))}
+.nav-content{position:relative;width:min(100%,900px);margin:auto}
+.navidad h2{max-width:22ch;margin:10px auto 22px}
+.navidad p:not(.eyebrow):not(.cuenta){max-width:34rem;margin:14px auto;color:#d6d9e3}
+.nav-gallery{margin-top:44px}
+.nav-gallery figcaption{margin-top:9px;font-style:italic;font-size:.98rem;line-height:1.4;color:var(--tinta);text-align:center}
+.cuenta{margin-top:56px!important;font-size:1.15rem;color:#cdd3df}
+.cuenta span{color:var(--oro);font-size:1.6em;font-style:italic;margin:0 3px}
+
 /* ───────── Lo que aparece al llegar (solo con JS) ───────── */
 .js .verse{opacity:0;transform:translateY(14px);transition:opacity 1.1s ease,transform 1.1s ease}
 .js .verse.in{opacity:1;transform:none}
@@ -134,4 +152,56 @@ p{text-wrap:pretty}
   html{scroll-behavior:auto}
   .shooting-star,.scroll-btn,.big-star,.stars i.titila{animation:none}
   .js .verse,.js .camino path,.js .juntos .lazo,.js .juntos .astro,.js .mapa .hilo,.js .mapa .punto{transition:none}
+}
+
+/* ───────── Estructura por capítulos ───────── */
+.barra{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 18px;font-size:.92rem;background:rgba(7,17,38,.72);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:var(--luz);transition:padding .4s ease}
+.barra.compacta{padding:8px 18px}
+.barra-historia{font-style:italic;color:var(--oro);white-space:nowrap}
+.barra-cap{font-size:.85rem;color:#cdd3df;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;animation:entrar .6s ease both}
+.barra-prog{position:absolute;left:0;bottom:0;height:2px;width:calc(var(--p,0) * 100%);background:linear-gradient(90deg,#8a6614,#f0cf6c)}
+@keyframes entrar{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+
+.capitulo{position:relative;overflow:hidden}
+.cap-2,.cap-3{padding:118px 22px 96px;text-align:center;color:var(--luz);background:radial-gradient(ellipse 80% 50% at 50% 30%,#15336a 0,transparent 70%),linear-gradient(180deg,#0a1836,#050b18 92%)}
+.cap-2::before,.cap-3::before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(90deg,transparent 0 80px,rgba(240,207,108,.03) 80px 81px)}
+.cap-2 .stars,.cap-3 .stars{position:absolute;inset:0;pointer-events:none}
+.cap-head{position:relative;margin-bottom:36px}
+.cap-num{margin:0;font-size:.8rem;letter-spacing:.32em;text-transform:uppercase;color:var(--oro)}
+.cap-titulo{margin:12px 0 0;font-size:clamp(2.2rem,9vw,4.6rem);line-height:1.05;font-style:italic;animation:titulo 1.6s cubic-bezier(.2,.7,.2,1) both}
+@keyframes titulo{from{opacity:0;transform:translateY(24px);filter:blur(6px);letter-spacing:.08em}to{opacity:1;transform:none;filter:none;letter-spacing:-.012em}}
+
+.sello-bloqueo{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;width:100%;max-width:420px;margin:0 auto;padding:44px 28px;border:1px dashed rgba(240,207,108,.5);border-radius:22px;background:rgba(7,17,38,.55)}
+.sello-anillo{position:relative;width:74px;height:74px;display:grid;place-items:center;color:var(--oro)}
+.sello-anillo::before{content:"";position:absolute;inset:-8px;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 60%,rgba(240,207,108,.9) 75%,transparent 90%);-webkit-mask:radial-gradient(circle,transparent 60%,#000 62%);mask:radial-gradient(circle,transparent 60%,#000 62%);animation:girar 5s linear infinite}
+.sello-anillo svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;animation:latido 2.6s ease-in-out infinite}
+.sello-texto{margin:0;font-style:italic;font-size:1.15rem;color:#e6e0cf}
+.sello-bloqueo .cn-dias{margin:0;font-size:clamp(3rem,13vw,5.4rem);line-height:1;color:var(--oro);font-style:italic;text-shadow:0 0 26px rgba(240,207,108,.35);animation:brillo 3s ease-in-out infinite}
+.sello-hora{margin:0;font-size:.9rem;color:#9aa5bd;letter-spacing:.06em}
+@keyframes girar{to{transform:rotate(360deg)}}
+@keyframes latido{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+@keyframes brillo{0%,100%{opacity:1}50%{opacity:.7}}
+
+.cap-texto{max-width:34rem;margin:0 auto 52px}
+.cap-texto p{margin:14px auto;color:#d6d9e3}
+.cap-lead{font-size:clamp(1.5rem,5vw,2.2rem);line-height:1.3;font-style:italic;color:var(--luz)!important}
+.cap-fotos{position:relative;width:min(100%,920px);margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.cap-fotos figure{margin:0;padding:9px 9px 14px;background:#fdfaf1;border-radius:3px;box-shadow:0 18px 36px rgba(0,0,0,.4)}
+.cap-fotos img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:#d9d0ba}
+.cap-fotos figcaption{margin-top:10px;font-style:italic;font-size:.96rem;line-height:1.4;color:var(--tinta)}
+.cap-fotos figure[data-reveal]{transform:translateY(28px) rotate(var(--r,0deg))}
+.cap-fotos figure[data-reveal].in{transform:rotate(var(--r,0deg))}
+
+.fin-cap{margin:70px 0 0;font-style:italic;letter-spacing:.2em;font-size:.85rem;text-transform:uppercase;color:#9aa5bd}
+
+[data-reveal]{opacity:0;transform:translateY(28px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
+[data-reveal].in{opacity:1;transform:none}
+
+@media(max-width:700px){
+  .cap-fotos{grid-template-columns:1fr;max-width:300px}
+  .barra-historia{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .cap-titulo,.barra-cap,.sello-anillo::before,.sello-anillo svg,.sello-bloqueo .cn-dias{animation:none}
+  [data-reveal]{transition:none;opacity:1;transform:none}
 }
