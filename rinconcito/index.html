@@ -52,6 +52,10 @@ h1{font-size:clamp(36px,10vw,52px)}.intro p{margin:10px 0 0;font-size:18px}
 .color[aria-pressed=true]{box-shadow:0 0 0 3px var(--crema)}
 .cosa{width:68px;height:68px;border-radius:18px;background:#2b459f;padding:4px}.cosa svg{width:100%;height:100%;display:block}
 .nombre{height:44px;width:190px;border-radius:22px;border:0;background:var(--crema);color:var(--tinta);font:600 16px Figtree,sans-serif;text-align:center;padding:0 12px}
+.toque{position:absolute;inset:0;touch-action:none;-webkit-touch-callout:none}
+.dibujo{position:absolute;inset:0;display:block}.dibujo svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.op,.ajuste{position:relative}.tic{position:absolute;inset:0;border-radius:inherit}
+#tic{position:fixed;left:0;bottom:0;opacity:0;pointer-events:none;z-index:-1}#tic-codigo{position:fixed;left:0;bottom:0;width:1px;height:1px;opacity:0;pointer-events:none}
 /* Capas */
 .velo{position:fixed;inset:0;background:#0b1440d9;display:grid;place-items:end center;z-index:5}
 .hoja{width:min(100%,460px);background:var(--crema);color:var(--tinta);border-radius:28px 28px 0 0;padding:24px 22px 28px}
@@ -73,6 +77,7 @@ h1{font-size:clamp(36px,10vw,52px)}.intro p{margin:10px 0 0;font-size:18px}
 .ficha small{display:block;font-weight:400;font-size:13px;opacity:.85;margin-top:2px}
 .ficha:disabled{cursor:default;transform:none}.ficha:disabled svg{filter:saturate(.35) brightness(.85)}
 </style></head><body>
+<input id="tic" type="checkbox" switch tabindex="-1" aria-hidden="true"><label id="tic-codigo" for="tic" aria-hidden="true"></label>
 <div id="root"><main><div class="intro in"><div><h1>El rinconcito de Fer</h1></div></div></main></div>
 <script src="lib/react.js"></script>
 <script src="lib/react-dom.js"></script>

@@ -103,15 +103,15 @@ function hazCoquito(env) {
     oye(f) { avisa = f; }, fin() { Object.values(R).forEach(r => r.fin()); },
     enjuaga() { if (agua <= 0) { agua = 4; avisa('Agüita tibia'); } },
     enreda() { enreda(5); desp = 0; avisa('Se le enredó otra vez'); ASMR.toca('brisa', { vol: .16, vel: 1.2 }); },
-    down(p) { const q = local(p); dedo = p; lado = p.x / env.w * 2 - 1; if (o.modo === 'hueso') { if (Math.hypot(q.x - hueso.x, q.y - hueso.y) < 60) { tomado = true; muerde = 0; } return; } if (toca(q)) { if (o.modo === 'mimo') feliz = 1.8; if (o.modo === 'banar') espumea(q); } },
+    down(p) { const q = local(p); dedo = p; lado = p.x / env.w * 2 - 1; if (o.modo === 'hueso') { if (Math.hypot(q.x - hueso.x, q.y - hueso.y) < 60) { tomado = true; muerde = 0; } return; } if (toca(q)) { vibra(5); if (o.modo === 'mimo') feliz = 1.8; if (o.modo === 'banar') espumea(q); } },
     move(p, a) {
       dedo = p; lado = p.x / env.w * 2 - 1; const q = local(p), dx = (p.x - a.x) / s, dy = (p.y - a.y) / s, d = Math.hypot(dx, dy); if (o.modo === 'hueso') { if (tomado) { hueso.x = q.x; hueso.y = q.y; } return; } if (!toca(q)) return;
-      vel = Math.max(vel, clamp(d / 18, 0, .85)); arrastra(q, dx, dy, 44); if (o.modo === 'duerme') return; gira = clamp(q.x * .0009, -.07, .07); desp += d;
+      vel = Math.max(vel, clamp(d / 18, 0, .85)); arrastra(q, dx, dy, 44); vibraRoce(o.modo === 'peinar' ? 90 : 170); if (o.modo === 'duerme') return; gira = clamp(q.x * .0009, -.07, .07); desp += d;
       if (o.modo === 'mimo') { feliz = 1.8; if (desp > 260) { desp = 0; corazon(q.x, q.y - 14); avisa(pick(['Le encanta', 'Cerró sus ojitos', 'Está contigo'])); vibra(4); } }
       if (o.modo === 'peinar') { const h = aCab(q); for (const n of nudos) { const c = n.cab ? h : q; if (n.a && Math.hypot(n.x - c.x, n.y - c.y) < 30) { n.a = Math.max(0, n.a - d * .0052); if (n.a < .12) { n.a = 0; feliz = 1.6; vibra(5); const quedan = nudos.filter(m => m.a > 0).length; avisa(quedan ? 'Un nudito menos' : 'Quedó suavecito'); ASMR.toca('brisa', { vol: quedan ? .13 : .2, vel: quedan ? 1.3 : .9, lado, eco: .3 }); if (!quedan) { brillo = 0; corazon(0, -120); } } } } }
       if (o.modo === 'banar' && desp > 14) { desp = 0; espumea(q); }
     },
-    up(p) { dedo = null; gira = 0; if (tomado) { tomado = false; if (Math.hypot(hueso.x, hueso.y - 40) < 125) { muerde = 7; avisa('Es su favorito'); } } },
+    up(p) { dedo = null; gira = 0; if (tomado) { tomado = false; if (Math.hypot(hueso.x, hueso.y - 40) < 125) { muerde = 7; vibra([8, 60, 8]); avisa('Es su favorito'); } } },
     frame(dt, t) {
       const { w, h } = env, m = o.modo; vel *= Math.exp(-dt * 5); if (vel < .01) vel = 0; feliz -= dt; if ((parp -= dt) < 0) parp = rnd(3, 6); giraA += (gira - giraA) * Math.min(1, dt * 3); noche += ((m === 'duerme' ? 1 : 0) - noche) * Math.min(1, dt * 1.2); u += ((COQ_LIGAS[o.liga][1] ? 1 : 0) - u) * Math.min(1, dt * 3); if (brillo < 3) brillo += dt * .9; baja += ((muerde > 0 ? 21 : m === 'duerme' ? 13 : 0) - baja) * Math.min(1, dt * 3);
       for (const n of nudos) n.e += (n.a - n.e) * Math.min(1, dt * (n.a > n.e ? 1.1 : 6));

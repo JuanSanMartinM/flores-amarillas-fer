@@ -237,3 +237,8 @@ main h2{font-family:var(--display);font-weight:400;font-size:clamp(2.6rem,8.4vw,
   .mes-card.open :is(.tallo,.brota,.abre,.papel,.mece){animation:none}
   .tallo{stroke-dashoffset:0}.brota,.abre,.papel{transform:none;opacity:1}
 }
+
+/* ───────── Polaroids de la galería: la foto se mueve dentro de su marco y nunca se sale ───────── */
+.gallery figure{padding:11px 11px 40px}
+.gallery .marco{position:relative;overflow:hidden;aspect-ratio:4/5;border-radius:1px;background:#d9d0ba}
+.gallery .marco img{position:absolute;left:0;top:-12%;width:100%;height:124%;aspect-ratio:auto;object-fit:cover}

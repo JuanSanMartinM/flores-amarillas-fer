@@ -53,7 +53,7 @@ function hazArena(env) {
     size(w, h) { k = Math.min(1, Math.sqrt(420000 / (w * h))); W = off.width = Math.round(w * k); H = off.height = Math.round(h * k); A = new Float32Array(W * H); G = Float32Array.from({ length: W * H }, () => rnd(-.055, .055)); img = oc.createImageData(W, H); luz(0, 0, W, H); if (!this.ya) { this.ya = 1; let a = null; for (let t = 0; t < 21; t += .09) { const p = { x: w / 2 + Math.cos(t) * (8 + t * w * .017), y: h / 2 + Math.sin(t) * (8 + t * w * .017) }; if (a) { const g = o.giro; o.giro = 1; pasa(p, a); o.giro = g; } a = p; } } },
     set(n) { const t = o.tono !== n.tono; o = { ...n }; if (t && A) luz(0, 0, W, H); },
     alisa() { barre = 0; },
-    down(p) { pasa(p, p); vel = Math.max(vel, .3); lado = p.x / env.w * 2 - 1; vibra(5); }, move(p, a) { pasa(p, a); vel = Math.max(vel, clamp(Math.hypot(p.x - a.x, p.y - a.y) / 16, .08, 1)); lado = p.x / env.w * 2 - 1; },
+    down(p) { pasa(p, p); vel = Math.max(vel, .3); lado = p.x / env.w * 2 - 1; vibra(5); }, move(p, a) { pasa(p, a); vibraRoce(80); vel = Math.max(vel, clamp(Math.hypot(p.x - a.x, p.y - a.y) / 16, .08, 1)); lado = p.x / env.w * 2 - 1; },
     fin() { Object.values(R).forEach(r => r.fin()); },
     frame(dt) {
       vel *= Math.exp(-dt * 5); if (vel < .012) vel = 0; for (const m of ['dedo', 'rastrillo', 'monte']) if (R[m] || m === o.modo || m === 'rastrillo') roce(m).pon(barre >= 0 && m === 'rastrillo' ? .8 : m === o.modo ? vel : 0, barre >= 0 ? Math.sin(barre * 9) * .5 : lado);

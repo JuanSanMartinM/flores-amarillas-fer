@@ -73,7 +73,7 @@ function hazEstanque(env) {
       gota(w * .52, h * .5, 1.3, 5);
     },
     down(p) { if (!dentro(p.x, p.y)) return; gota(p.x, p.y, 1.5, 5); lado = p.x / env.w * 2 - 1; ASMR.gota(lado, 1.05); vibra(5); const k = koi.reduce((m, q) => Math.hypot(q.x - p.x, q.y - p.y) < Math.hypot(m.x - p.x, m.y - p.y) ? q : m); k.tx = p.x; k.ty = p.y; k.esp = 12; },
-    move(p, q) { if (!dentro(p.x, p.y)) return; const d = Math.hypot(p.x - q.x, p.y - q.y); if (d > 1) gota(p.x, p.y, .22, 4); vel = Math.max(vel, clamp(d / 24, 0, .8)); lado = p.x / env.w * 2 - 1; },
+    move(p, q) { if (!dentro(p.x, p.y)) return; vibraRoce(160); const d = Math.hypot(p.x - q.x, p.y - q.y); if (d > 1) gota(p.x, p.y, .22, 4); vel = Math.max(vel, clamp(d / 24, 0, .8)); lado = p.x / env.w * 2 - 1; },
     fin() { amb.fin(); mano.fin(); },
     frame(dt, t) {
       const { w, h } = env; vel *= Math.exp(-dt * 3); amb.pon(1); mano.pon(vel < .012 ? 0 : vel, lado);
@@ -97,7 +97,7 @@ function hazEstrellas(env) {
   return {
     set(o) { avisa = o2 => window.__lineas && window.__lineas(o2); }, nuevo: siembra, borra() { L.pop(); avisa(L.length); }, limpia() { L = []; avisa(0); },
     size(w, h) { off.width = w; off.height = h; const c = off.getContext('2d'), p = cielo(c, w, h, { remolinos: [{ x: w * .32, y: h * .34, r: w * .24, g: 1 }, { x: w * .72, y: h * .7, r: w * .2, g: -1 }] }); pinta = n => { const f = p(n); if (f) { c.fillStyle = '#101d5299'; c.fillRect(0, 0, w, h); } return f; }; siembra(); },
-    down(p) { de = cerca(p); dedo = p; if (!de) { E.push(de = { x: p.x, y: p.y, r: rnd(5, 9), f: 0 }); ch.echa(p.x, p.y, '#fff6cf', 8, 60); } de.b = 1; ASMR.estrella(1 - p.y / env.h, p.x / env.w * 2 - 1, 1, .075); },
+    down(p) { de = cerca(p); dedo = p; if (!de) { E.push(de = { x: p.x, y: p.y, r: rnd(5, 9), f: 0 }); ch.echa(p.x, p.y, '#fff6cf', 8, 60); } vibra(6); de.b = 1; ASMR.estrella(1 - p.y / env.h, p.x / env.w * 2 - 1, 1, .075); },
     move(p) { dedo = p; const e = cerca(p); if (de && e && e !== de) { une(de, e); de = e; } }, up() { de = dedo = null; },
     frame(dt, t) {
       if (pinta && pinta(2200)) pinta = null; const { w, h } = env; ctx.drawImage(off, 0, 0, w, h); if (pinta) { ctx.fillStyle = '#101d5299'; ctx.fillRect(0, 0, w, h); } ctx.lineCap = 'round';
