@@ -102,13 +102,13 @@ function hazCoquito(env) {
     set(n) { const antes = o.modo; o = { ...o, ...n }; const l = COQ_LIGAS[o.liga][1]; if (l) ligaC = l; if (antes !== o.modo) { if (antes === 'banar' && espuma.length) this.enjuaga(); if (o.modo === 'hueso') { rol = 1; tomado = false; muerde = 0; hueso = { x: 96, y: 150, g: -.35 }; } else { rol = 0; muerde = 0; } feliz = 0; gira = 0; avisa(COQ_PISTA[o.modo]); } },
     oye(f) { avisa = f; }, fin() { Object.values(R).forEach(r => r.fin()); },
     enjuaga() { if (agua <= 0) { agua = 4; avisa('Agüita tibia'); } },
-    enreda() { enreda(5); desp = 0; avisa('Se le enredó otra vez'); ASMR.toca('brisa', { vol: .16, vel: 1.2 }); },
-    down(p) { const q = local(p); dedo = p; lado = p.x / env.w * 2 - 1; if (o.modo === 'hueso') { if (Math.hypot(q.x - hueso.x, q.y - hueso.y) < 60) { tomado = true; muerde = 0; } return; } if (toca(q)) { vibra(5); if (o.modo === 'mimo') feliz = 1.8; if (o.modo === 'banar') espumea(q); } },
+    enreda() { enreda(5); desp = 0; avisa('Se le enredó otra vez'); ASMR.toca('colita', { vol: .2 }); },
+    down(p) { const q = local(p); dedo = p; lado = p.x / env.w * 2 - 1; if (o.modo === 'hueso') { if (Math.hypot(q.x - hueso.x, q.y - hueso.y) < 60) { tomado = true; muerde = 0; } return; } if (toca(q)) { vibra(5); if (o.modo === 'mimo') { feliz = 1.8; ASMR.mimito(lado); } if (o.modo === 'banar') espumea(q); } },
     move(p, a) {
       dedo = p; lado = p.x / env.w * 2 - 1; const q = local(p), dx = (p.x - a.x) / s, dy = (p.y - a.y) / s, d = Math.hypot(dx, dy); if (o.modo === 'hueso') { if (tomado) { hueso.x = q.x; hueso.y = q.y; } return; } if (!toca(q)) return;
       vel = Math.max(vel, clamp(d / 18, 0, .85)); arrastra(q, dx, dy, 44); vibraRoce(o.modo === 'peinar' ? 90 : 170); if (o.modo === 'duerme') return; gira = clamp(q.x * .0009, -.07, .07); desp += d;
-      if (o.modo === 'mimo') { feliz = 1.8; if (desp > 260) { desp = 0; corazon(q.x, q.y - 14); avisa(pick(['Le encanta', 'Cerró sus ojitos', 'Está contigo'])); vibra(4); } }
-      if (o.modo === 'peinar') { const h = aCab(q); for (const n of nudos) { const c = n.cab ? h : q; if (n.a && Math.hypot(n.x - c.x, n.y - c.y) < 30) { n.a = Math.max(0, n.a - d * .0052); if (n.a < .12) { n.a = 0; feliz = 1.6; vibra(5); const quedan = nudos.filter(m => m.a > 0).length; avisa(quedan ? 'Un nudito menos' : 'Quedó suavecito'); ASMR.toca('brisa', { vol: quedan ? .13 : .2, vel: quedan ? 1.3 : .9, lado, eco: .3 }); if (!quedan) { brillo = 0; corazon(0, -120); } } } } }
+      if (o.modo === 'mimo') { feliz = 1.8; ASMR.mimito(lado); if (desp > 260) { desp = 0; corazon(q.x, q.y - 14); avisa(pick(['Le encanta', 'Cerró sus ojitos', 'Está contigo'])); vibra(4); } }
+      if (o.modo === 'peinar') { const h = aCab(q); for (const n of nudos) { const c = n.cab ? h : q; if (n.a && Math.hypot(n.x - c.x, n.y - c.y) < 30) { n.a = Math.max(0, n.a - d * .0052); if (n.a < .12) { n.a = 0; feliz = 1.6; vibra(5); const quedan = nudos.filter(m => m.a > 0).length; avisa(quedan ? 'Un nudito menos' : 'Quedó suavecito'); ASMR.gota(lado, 1.15, .13); if (quedan) ASMR.mimito(lado); else ASMR.mimito(lado, true); if (!quedan) { brillo = 0; corazon(0, -120); } } } } }
       if (o.modo === 'banar' && desp > 14) { desp = 0; espumea(q); }
     },
     up(p) { dedo = null; gira = 0; if (tomado) { tomado = false; if (Math.hypot(hueso.x, hueso.y - 40) < 125) { muerde = 7; vibra([8, 60, 8]); avisa('Es su favorito'); } } },
@@ -118,7 +118,7 @@ function hazCoquito(env) {
       const pr = m === 'peinar' ? 'cepillo' : m === 'banar' ? 'enjabona' : 'pelo'; for (const n of ['pelo', 'cepillo', 'enjabona']) if (n === pr || R[n]) roce(n).pon(n === pr ? vel : 0, lado); if (m === 'duerme' || R.duerme) roce('duerme').pon(m === 'duerme' ? 1 : 0); if (agua > 0 || R.regadera) roce('regadera').pon(agua > 1 ? 1 : 0);
       const g = ctx.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#f6e9e4'); g.addColorStop(1, '#efd9d6'); ctx.fillStyle = g; ctx.fillRect(0, 0, w, h); ctx.fillStyle = '#e4c8c4'; ctx.beginPath(); ctx.ellipse(cx, cy + 118 * s + h * .42, w * 1.15, h * .46, 0, 0, TAU); ctx.fill();
       ctx.save(); ctx.translate(cx, cy); ctx.scale(s, s); for (const [y, rx, ry, c] of [[134, 138, 27, '#c9a3a6'], [128, 138, 26, '#dcb9ba'], [124, 118, 19, '#ecd0cd']]) { ctx.fillStyle = c; ctx.beginPath(); ctx.ellipse(0, y, rx, ry, 0, 0, TAU); ctx.fill(); } ctx.fillStyle = '#a67f7f40'; ctx.beginPath(); ctx.ellipse(0, 124, 94, 12, 0, 0, TAU); ctx.fill();
-      if (muerde > 0) { const an = muerde; muerde -= dt; hueso.x += (0 - hueso.x) * Math.min(1, dt * 4); hueso.y += (88 - hueso.y) * Math.min(1, dt * 4); hueso.g += (Math.sin(muerde * 4) * .05 - hueso.g) * Math.min(1, dt * 4); if (muerde < 6 && Math.floor(an / .78) !== Math.floor(muerde / .78)) ASMR.toca('mordisco', { vol: .17, vel: rnd(.8, 1), eco: .12 }); if (muerde <= 0) { feliz = 2.6; corazon(0, -110); hueso = { x: 0, y: 116, g: .04 }; avisa('Quedó feliz'); } }
+      if (muerde > 0) { const an = muerde; muerde -= dt; hueso.x += (0 - hueso.x) * Math.min(1, dt * 4); hueso.y += (88 - hueso.y) * Math.min(1, dt * 4); hueso.g += (Math.sin(muerde * 4) * .05 - hueso.g) * Math.min(1, dt * 4); if (muerde < 6 && Math.floor(an / .78) !== Math.floor(muerde / .78)) ASMR.toca('mordisco', { vol: .17, vel: rnd(.8, 1), eco: .12 }); if (muerde <= 0) { feliz = 2.6; corazon(0, -110); hueso = { x: 0, y: 116, g: .04 }; avisa('Quedó feliz'); ASMR.mimito(0, true); } }
       mueve(dt); if (sacude > 0) { sacude -= dt; for (const L of TODOS) for (const p of L) p.vx += Math.sin(sacude * 17) * 5; }
       perro(t); if (tomado) { ctx.save(); ctx.translate(hueso.x, hueso.y); ctx.rotate(hueso.g); dibHueso(); ctx.restore(); }
       if (agua > 0) { agua -= dt; if (agua > .8 && rnd() < dt * 75) gotas.push({ x: rnd(-88, 88), y: -205, vx: 0, vy: 190, l: 2 }); espuma = espuma.filter(e => { e.y += dt * 26; return rnd() > dt * .8; }); if (agua <= 0) { espuma = []; sacude = 1.3; enreda(4); feliz = 2.2; avisa('Limpito. Se le enredó el pelito'); } }
@@ -135,10 +135,10 @@ function hazCoquito(env) {
 
 function Coquito() {
   const [modo, setM] = useState('mimo'), [liga, setL] = useState(() => clamp(guarda.lee('coquito-liga', 1) | 0, 0, COQ_LIGAS.length - 1)), [pista, setP] = useState(COQ_PISTA.mimo), api = useRef();
-  useEffect(() => { api.current.oye(setP); ASMR.prepara('pelo', 'cerdas', 'brisa', 'mordisco'); }, []);
+  useEffect(() => { api.current.oye(setP); ASMR.prepara('felpa', 'dientes', 'colita', 'mordisco', 'arrullo0', 'arrullo1', 'arrullo2', 'arrullo3', 'arrullo4'); }, []);
   useEffect(() => { guarda.pon('coquito-liga', liga); }, [liga]);
   const ir = m => { setM(m); setP(COQ_PISTA[m]); };
   return html`<div className="zona"><${Stage} make=${hazCoquito} opts=${{ modo, liga }} api=${api} label="Coquito, un yorkie de pelo largo y dorado"/><p className="pista" aria-live="polite"><span>${pista}</span></p></div>
   <div className="charola"><${Fila} de=${[['mimo', 'Caricias'], ['peinar', 'Peinar'], ['banar', 'Bañar'], ['hueso', 'Hueso']]} val=${modo} pon=${ir}/>
-  <div className="fila">${modo === 'peinar' && html`<${Op} onClick=${() => api.current.enreda()}>Despeinar<//>`}${modo === 'banar' && html`<${Op} onClick=${() => api.current.enjuaga()}>Enjuagar<//>`}<${Op} onClick=${() => { setL((liga + 1) % COQ_LIGAS.length); ASMR.toca('brisa', { vol: .1, vel: 1.6 }); }}>${COQ_LIGAS[liga][0]}<//><${Op} onClick=${() => ir(modo === 'duerme' ? 'mimo' : 'duerme')}>${modo === 'duerme' ? 'Despertar' : 'A dormir'}<//></div></div>`;
+  <div className="fila">${modo === 'peinar' && html`<${Op} onClick=${() => api.current.enreda()}>Despeinar<//>`}${modo === 'banar' && html`<${Op} onClick=${() => api.current.enjuaga()}>Enjuagar<//>`}<${Op} onClick=${() => { setL((liga + 1) % COQ_LIGAS.length); ASMR.gota(0, 1.3, .1); }}>${COQ_LIGAS[liga][0]}<//><${Op} onClick=${() => ir(modo === 'duerme' ? 'mimo' : 'duerme')}>${modo === 'duerme' ? 'Despertar' : 'A dormir'}<//></div></div>`;
 }

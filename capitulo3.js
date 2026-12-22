@@ -5,7 +5,7 @@
   if (!destino) return;
 
   // Número de WhatsApp de Dani, con código de país y sin "+" (ej. 52155XXXXXXXX). Déjalo vacío para no avisar.
-  const WHATSAPP = "";
+  const WHATSAPP = "525624380927";
 
   // Vales. "usos" es cuántas veces se pueden canjear.
   const vales = [

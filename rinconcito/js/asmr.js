@@ -75,7 +75,12 @@ const ASMR = (() => {
     // Lápiz sobre hoja: el grano del papel frena la punta muchas veces por segundo
     papel: [3, ([d], sr) => { ruido(d, sr, 600, 2400, 1); let g = 1, z = 1, m = 0; for (let i = 0; i < d.length; i++) { if (--m <= 0) { m = sr / ra(110, 420) | 0; g = ra(.12, 1); } z += (g - z) * .02; d[i] *= z; } const w = new Float32Array(d.length); ruido(w, sr, 260, 620, 1); vaiven(w, sr, 60, .1); nivel([w], .3); nivel([d], 1); for (let i = 0; i < d.length; i++) d[i] += w[i]; for (let i = 0; i < 700; i++) grano(d, R() * d.length | 0, rlog(1800, 5000), ra(.0003, .001), R() ** 3 * .6, sr); cose(d, sr); nivel([d], .8); }],
     // Coquito
-    pelo: siseo(5, 260, 1300, 5, .5), cerdas: [4, (L, sr) => { for (const d of L) { ruido(d, sr, 500, 2200, 1); let g = 1, m = 0; for (let i = 0; i < d.length; i++) { if (--m <= 0) { m = sr / ra(26, 55) | 0; g = 1; } g *= Math.exp(-1 / (sr * .011)); d[i] *= .5 + g * .5; } cose(d, sr); } nivel(L, .8); }],
+    // Felpa: una caricia redonda y calientita, sin siseo
+    felpa: [6, (L, sr) => { for (const d of L) { ruido(d, sr, 110, 420, 1); vaiven(d, sr, 1.6, .4); cose(d, sr); } nivel(L, .8); }],
+    // Peine de madera: dientes redonditos que van pasando uno por uno, como gotitas secas
+    dientes: [6, (L, sr) => { let t = 0; while (t < 5.9) { const f = ra(330, 560), a = ra(.35, 1) * (.65 + .35 * Math.sin(t * 2.1)), p = t * sr | 0, dur = ra(.05, .085); L.forEach((d) => gota(d, p, f * ra(.995, 1.005), dur, a * ra(.8, 1), .12, sr, 1)); t += ra(.06, .1); } nivel(L, .7); }],
+    // Golpecitos de la colita contra el cojín
+    colita: [1.5, ([d], sr) => { [0, .24, .47, .73].forEach((t, i) => { const p = t * sr | 0, a = [1, .8, .65, .45][i]; gota(d, p, ra(92, 104), .17, a, -.15, sr); gota(d, p, 210, .05, a * .22, -.2, sr); }); nivel([d], .6); }],
     espuma: granos(4, 3600, 1500, 5200, .15, .6, 3.4, 1.4), regadera: [4, (L, sr) => { for (const d of L) { ruido(d, sr, 300, 1700, 1); nivel([d], .5); for (let i = 0; i < 4 * 90; i++) gota(d, R() * d.length | 0, rlog(500, 1800), ra(.008, .03), Math.pow(R(), 3) * .5, .3, sr, 1); cose(d, sr); } nivel(L, .8); }],
     respira: [4.6, ([d], sr) => { ruido(d, sr, 220, 1100, 1); nivel([d], .7); for (let i = 0; i < d.length; i++) { const t = i / sr; d[i] *= t < 1.7 ? .5 * Math.sin(t / 1.7 * Math.PI) ** 1.5 : t > 1.9 && t < 4.2 ? .85 * Math.sin(Math.pow((t - 1.9) / 2.3, .65) * Math.PI) ** 1.5 : 0; } }],
     // Cositas
@@ -100,9 +105,12 @@ const ASMR = (() => {
     madera: [.16, ([d], sr) => { grano(d, 0, ra(190, 230), .02, .8, sr); grano(d, 0, ra(430, 520), .011, .5, sr); grano(d, 0, ra(900, 1200), .005, .3, sr); nivel([d], .6); }],
     mullido: [.22, ([d], sr) => { grano(d, 0, 92, .035, 1, sr); const r = new Float32Array(sr * .09 | 0); ruido(r, sr, 200, 1300, 1); nivel([r], .4); for (let i = 0; i < r.length; i++) d[i] += r[i] * Math.exp(-i / sr / .02); nivel([d], .7); }],
   };
+  // Arrullo: el "mmm" contento de un perrito chiquito, muy suave y con airecito
+  const arrullo = (f0, sube, dur) => [dur + .25, ([d], sr) => { let f = 0, y = 0; const n = dur * sr | 0, v = ra(4.6, 5.6); for (let i = 0; i < n; i++) { const t = i / n, s = i / sr, h = f0 * (1 + sube * Math.sin(Math.PI * Math.pow(t, .8)) - .1 * t) * (1 + .008 * Math.sin(2 * Math.PI * v * s)); f += 2 * Math.PI * h / sr; const e = Math.pow(Math.sin(Math.PI * Math.pow(t, .7)), 1.6); y += ((R() * 2 - 1) - y) * .07; d[i] = (Math.sin(f) + .2 * Math.sin(2 * f) + .05 * Math.sin(3 * f) + y * .22) * e; } nivel([d], .6); }];
+  [[340, .2, .55], [385, .14, .42], [310, .27, .7], [365, -.12, .6], [330, .1, .36]].forEach((q, i) => { RECETA['arrullo' + i] = arrullo(...q); });
   for (let i = 0; i < 10; i++) RECETA['pop' + i] = pop();
   for (let i = 0; i < 10; i++) RECETA['plip' + i] = plip();
-  const DOS = new Set(['arenaFina', 'arenaGruesa', 'arenaShh', 'arroyo', 'chapoteo', 'hondo', 'pelo', 'cerdas', 'espuma', 'regadera', 'brisa', 'estrella']);
+  const DOS = new Set(['arenaFina', 'arenaGruesa', 'arenaShh', 'arroyo', 'chapoteo', 'hondo', 'felpa', 'dientes', 'espuma', 'regadera', 'brisa', 'estrella']);
   function bufer(n) { if (!B[n]) { const [s, f] = RECETA[n], c = DOS.has(n) ? 2 : 1, b = AC.createBuffer(c, s * AC.sampleRate | 0, AC.sampleRate); f(Array.from({ length: c }, (_, i) => b.getChannelData(i)), AC.sampleRate); B[n] = b; } return B[n]; }
 
   // Suena de un lado o del otro según dónde está el dedo (con audífonos se nota mucho)
@@ -123,8 +131,8 @@ const ASMR = (() => {
     monte: [['arenaFina', .24, .9, .12], ['arenaShh', .12, .95, .12]],
     agua: [['chapoteo', .16, .7, .2]], arroyo: [['arroyo', .27, 1, 0]], hondo: [['hondo', .17, 1, 0]],
     espumaEs: [['espumaEs', .3, .85, .2]], gelatinaEs: [['gelatinaEs', .3, .8, .25]], mochiEs: [['mochiEs', .26, .8, .25]], brillosEs: [['brillosEs', .5, .85, .2], ['gelatinaEs', .1, .75, .2]],
-    pelo: [['pelo', .26, .85, .15]], cepillo: [['cerdas', .22, .8, .2], ['pelo', .12, .85, .15]],
-    enjabona: [['espuma', .13, .75, .15], ['pelo', .14, .7, .15]], regadera: [['regadera', .16, 1, 0]], duerme: [['respira', .2, 1, 0]],
+    pelo: [['felpa', .3, .9, .12]], cepillo: [['dientes', .2, .8, .3], ['felpa', .16, .9, .1]],
+    enjabona: [['mochiEs', .1, .8, .2], ['felpa', .2, .85, .12]], regadera: [['regadera', .16, 1, 0]], duerme: [['respira', .2, 1, 0]],
   };
   function roce(tipo) {
     let C = null, v = 0;
@@ -139,7 +147,7 @@ const ASMR = (() => {
     };
   }
 
-  let ult = 0; const alAzar = n => n + (R() * 10 | 0);
+  let ult = 0, ultMimo = -9999; const alAzar = n => n + (R() * 10 | 0);
   return {
     toca, roce, despierta,
     // Si truena varias seguidas, cada una suena más quedito
@@ -150,6 +158,8 @@ const ASMR = (() => {
       const E = [.75, .841, 1, 1.122, 1.26, 1.498, 1.682, 2], b = Math.round(alto * 5);
       for (let i = 0; i < n; i++) toca('estrella', { vol: vol * Math.pow(.62, i), vel: E[Math.min(7, b + (i ? [2, 1, 3][(i - 1) % 3] : 0))], lado: clamp(lado + (i ? ra(-.4, .4) : 0), -1, 1), en: i * ra(.13, .2), eco: .55, zen: true });
     },
+    // Coquito contento: un arrullito y, a veces, la colita. Con espacio entre uno y otro para que no canse
+    mimito(lado = 0, ya = false) { const t = performance.now(); if (!ya && t - ultMimo < 4200) return; ultMimo = t + ra(0, 2200); toca('arrullo' + (R() * 5 | 0), { vol: .15, vel: ra(.95, 1.07), lado: lado * .4, eco: .22 }); if (ya || R() < .45) toca('colita', { vol: .3, vel: ra(.9, 1.05), en: .55, eco: .12 }); },
     // Lápiz: `n` rayones de ida y vuelta en `dur` segundos
     lapiz(dur, n, lado = 0) {
       if (!listo()) return; const b = bufer('papel'), t0 = AC.currentTime + .01, paso = dur / n;
