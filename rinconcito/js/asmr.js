@@ -1,7 +1,7 @@
 // Sonidos ASMR hechos con código: granos, gotas, lápiz, plástico y pelito. Sin archivos ni notas musicales.
 // Cada sonido es un búfer que se dibuja una vez y luego se reproduce con pequeñas variaciones, para que nunca suene igual.
 const ASMR = (() => {
-  let AC = null, salida, eco, jardin, maestro;
+  let AC = null, salida, salidaSeca, eco, jardin, maestro;
   const fuerza = () => 1.3 * Math.pow(clamp(S.vol ?? .5, 0, 1), 1.6); // volumen general: bajito a propósito
   const B = {}; // búferes ya hechos
   const R = Math.random, ra = (a, b) => a + R() * (b - a), rlog = (a, b) => a * Math.pow(b / a, R());
@@ -18,6 +18,7 @@ const ASMR = (() => {
       // Todo pasa por un filtro que quita lo filoso: nada chilla ni truena
       salida = AC.createGain(); const f1 = AC.createBiquadFilter(), f2 = AC.createBiquadFilter(); f1.type = 'lowpass'; f1.frequency.value = 4200; f1.Q.value = .5; f2.type = 'highshelf'; f2.frequency.value = 2200; f2.gain.value = -7;
       salida.connect(f1).connect(f2).connect(comp).connect(maestro).connect(AC.destination);
+      salidaSeca=AC.createGain();salidaSeca.gain.value=.45;const seco=AC.createBiquadFilter();seco.type='lowpass';seco.frequency.value=8800;seco.Q.value=.5;salidaSeca.connect(seco).connect(comp);
       // Un cuartito pequeño alrededor del sonido
       const n = AC.sampleRate * .9 | 0, ir = AC.createBuffer(2, n, AC.sampleRate);
       for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); let y = 0; for (let i = 0; i < n; i++) { y += ((R() * 2 - 1) - y) * .35; d[i] = y * Math.exp(-i / AC.sampleRate / .16); } }
@@ -74,6 +75,18 @@ const ASMR = (() => {
     hondo: [8, (L, sr) => { for (const d of L) { ruido(d, sr, 50, 260, 1); vaiven(d, sr, .7, .35); cose(d, sr); nivel([d], .55); for (let i = 0; i < 9; i++) gota(d, R() * d.length | 0, rlog(240, 620), ra(.06, .14), ra(.03, .12), .6, sr, 1); } }],
     // Lápiz sobre hoja: el grano del papel frena la punta muchas veces por segundo
     papel: [3, ([d], sr) => { ruido(d, sr, 600, 2400, 1); let g = 1, z = 1, m = 0; for (let i = 0; i < d.length; i++) { if (--m <= 0) { m = sr / ra(110, 420) | 0; g = ra(.12, 1); } z += (g - z) * .02; d[i] *= z; } const w = new Float32Array(d.length); ruido(w, sr, 260, 620, 1); vaiven(w, sr, 60, .1); nivel([w], .3); nivel([d], 1); for (let i = 0; i < d.length; i++) d[i] += w[i]; for (let i = 0; i < 700; i++) grano(d, R() * d.length | 0, rlog(1800, 5000), ra(.0003, .001), R() ** 3 * .6, sr); cose(d, sr); nivel([d], .8); }],
+    // Texturas nuevas: transitorios secos, corte, vinilo adhesivo y masa húmeda.
+    crujido: [.36, ([d], sr) => { for(let k=0;k<7;k++){const p=(.008+k*.018+ra(0,.014))*sr|0;grano(d,p,ra(110,250),.009,ra(.25,.6),sr);for(let j=0;j<22;j++)grano(d,p+ra(0,.018)*sr|0,rlog(850,6000),ra(.00025,.0014),R()**2*.52,sr)} const r=new Float32Array(d.length);ruido(r,sr,650,4300,1);nivel([r],.4);for(let i=0;i<d.length;i++){let t=i/sr;d[i]+=r[i]*Math.exp(-t*9)*Math.min(1,t*600)}nivel([d],.78); }],
+    corteJabon: [.45, ([d], sr) => { ruido(d,sr,400,3400,1);vaiven(d,sr,38,.16);nivel([d],.62);for(let i=0;i<d.length;i++){let t=i/sr;d[i]*=Math.sin(Math.PI*i/d.length)**.65*(.85+.15*Math.sin(t*110));}for(let k=0;k<24;k++)grano(d,ra(.022,.37)*sr|0,rlog(380,2400),ra(.001,.006),R()**2*.32,sr);nivel([d],.72); }],
+    corteLoop: granos(3,390,620,4000,.2,1.5,2,1.4),
+    adhesivo: [.36, ([d],sr)=>{ruido(d,sr,900,5200,1);vaiven(d,sr,57,.04);nivel([d],.7);for(let k=0;k<44;k++)grano(d,ra(0,.30)*sr|0,rlog(1250,5200),ra(.0003,.0016),R()**2*.36,sr);for(let i=0;i<d.length;i++)d[i]*=Math.sin(Math.PI*i/d.length)**.7;nivel([d],.74);}],
+    despega: [.33,([d],sr)=>{grano(d,0,190,.014,.8,sr);for(let k=0;k<25;k++)grano(d,ra(0,.075)*sr|0,rlog(1100,5700),ra(.0004,.002),R()**2*.65,sr);for(let i=0;i<3;i++)gota(d,ra(.04,.16)*sr|0,ra(240,560),.08,.13,.4,sr);nivel([d],.75);}],
+    cristalSeco: [.72,([d],sr)=>{for(let k=0;k<7;k++){let p=ra(0,.1)*sr|0;grano(d,p,rlog(1000,5200),ra(.008,.024),ra(.05,.3),sr);grano(d,p,ra(160,500),.006,ra(.05,.16),sr)}for(let k=0;k<12;k++)grano(d,ra(.05,.4)*sr|0,rlog(700,3200),ra(.005,.018),ra(.02,.2),sr);nivel([d],.58);}],
+    masaWet: [2.8, (L,sr)=>{for(const d of L){for(let k=0;k<112;k++)gota(d,R()*d.length|0,rlog(90,510),ra(.03,.12),R()**1.5,.9,sr,1);const z=new Float32Array(d.length);ruido(z,sr,120,1100,1);nivel([z],.2);for(let i=0;i<d.length;i++)d[i]+=z[i];cose(d,sr);}nivel(L,.69);}],
+    masaPull: [.55,([d],sr)=>{gota(d,0,112,.35,.65,.9,sr);for(let k=0;k<17;k++)gota(d,ra(.025,.42)*sr|0,rlog(150,700),ra(.018,.08),R()**2*.4,1,sr);nivel([d],.71);}],
+    masaBubble: [.23,([d],sr)=>{gota(d,0,190,.14,.85,-.4,sr);grano(d,0,940,.003,.32,sr);for(let k=0;k<8;k++)gota(d,ra(.02,.17)*sr|0,rlog(250,690),.042,R()**2*.25,.5,sr);nivel([d],.72);}],
+    orbitBell: [.95,([d],sr)=>{for(let i=0;i<d.length;i++){let t=i/sr;d[i]=(Math.sin((Math.PI*2)*440*t)+.23*Math.sin((Math.PI*2)*880*t)+.09*Math.sin((Math.PI*2)*1320*t))*Math.min(1,t*100)*Math.exp(-t*4.6)}nivel([d],.55);}],
+    orbitBass: [1.8,([d],sr)=>{for(let i=0;i<d.length;i++){let t=i/sr;d[i]=(Math.sin((Math.PI*2)*110*t)+.23*Math.sin((Math.PI*2)*220*t))*Math.min(1,t*14)*Math.exp(-t*2.9)}nivel([d],.5);}],
     // Coquito
     // Felpa: una caricia redonda y calientita, sin siseo
     felpa: [6, (L, sr) => { for (const d of L) { ruido(d, sr, 110, 420, 1); vaiven(d, sr, 1.6, .4); cose(d, sr); } nivel(L, .8); }],
@@ -114,18 +127,19 @@ const ASMR = (() => {
   function bufer(n) { if (!B[n]) { const [s, f] = RECETA[n], c = DOS.has(n) ? 2 : 1, b = AC.createBuffer(c, s * AC.sampleRate | 0, AC.sampleRate); f(Array.from({ length: c }, (_, i) => b.getChannelData(i)), AC.sampleRate); B[n] = b; } return B[n]; }
 
   // Suena de un lado o del otro según dónde está el dedo (con audífonos se nota mucho)
-  function cadena(vol, lado, humedo, zen) {
+  function cadena(vol, lado, humedo, zen, seco=false) {
     const g = AC.createGain(); g.gain.value = vol; let fin = g;
     if (AC.createStereoPanner) { const p = AC.createStereoPanner(); p.pan.value = clamp(lado, -1, 1) * .75; g.connect(p); fin = p; g.lado = p; }
-    fin.connect(salida); if (humedo) { const h = AC.createGain(); h.gain.value = humedo; fin.connect(h).connect(zen ? jardin : eco); }
+    fin.connect(seco?salidaSeca:salida); if (humedo) { const h = AC.createGain(); h.gain.value = humedo; fin.connect(h).connect(zen ? jardin : eco); }
     return g;
   }
   function toca(n, { vol = .5, vel = 1, lado = 0, eco: h = .15, en = 0, zen } = {}) {
-    if (!listo()) return; const s = AC.createBufferSource(); s.buffer = bufer(n); s.playbackRate.value = vel; s.connect(cadena(vol, lado, h, zen)); s.start(AC.currentTime + en);
+    if (!listo()) return; const s = AC.createBufferSource(); s.buffer = bufer(n); s.playbackRate.value = vel; s.connect(cadena(vol, lado, h, zen,['crujido','corteJabon','adhesivo','despega','cristalSeco'].includes(n))); s.start(AC.currentTime + en);
   }
 
   // Texturas continuas: siguen la velocidad del dedo y se callan cuando se detiene. [búfer, volumen, ritmo base, cuánto acelera]
   const CAPAS = {
+    crujiente: [['corteLoop',.34,.83,.44],['arenaGruesa',.18,.78,.3]], tallado: [['corteLoop',.30,.8,.3]], masa: [['masaWet',.36,.72,.4]],
     dedo: [['arenaFina', .2, .75, .15], ['arenaGruesa', .12, .7, .2], ['arenaShh', .2, .7, .2]],
     rastrillo: [['arenaFina', .17, .62, .15], ['arenaGruesa', .2, .55, .2], ['arenaShh', .24, .55, .18]],
     monte: [['arenaFina', .24, .9, .12], ['arenaShh', .12, .95, .12]],
