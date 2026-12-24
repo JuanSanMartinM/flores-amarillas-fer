@@ -74,3 +74,15 @@ html:has(.refugio),body:has(.refugio){background:#faf5f2;color:var(--ink);color-
 .fersongs button{display:flex;align-items:center;gap:12px;min-height:58px;width:100%;padding:9px 14px;border-radius:16px;text-align:left;color:#fff3e8;background:#f2d8dc14;border:1px solid #e8cbd83b}
 .fersongs button[aria-pressed=true]{background:#efcfba;border-color:#efcfba;color:#563c34}
 .fersongs span{flex:1;min-width:0}.fersongs b{display:block;font:600 18px/1.2 Georgia,serif}.fersongs small{display:block;font-size:13px;opacity:.82;margin-top:2px}.fersongs em{font:700 12px system-ui}
+/* Juego de ritmo: multiplicador, energía, notas especiales y resultado */
+.multi{font:700 20px/1 Georgia,serif;font-style:normal;margin-left:auto;margin-right:14px;padding:7px 11px;border-radius:14px;background:#ffffff14;color:#f4e6ee}
+.multi.m2{background:#a8dcec;color:#24404b}.multi.m3{background:#cbb8f4;color:#3a2a63}.multi.m4{background:#f3aad4;color:#5c1f43}.multi.estelar{background:#ffe08a;color:#5b4210}
+.energia{height:7px;margin:0 16px 6px;border-radius:4px;background:#ffffff1a;overflow:hidden;flex:none;position:relative}.energia::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;background:#fff6}
+.energia i{display:block;height:100%;width:0;border-radius:4px;background:linear-gradient(90deg,#ffd66b,#fff2b8)}.energia.on i{background:linear-gradient(90deg,#8fd0ff,#e4f5ff)}
+.v7pads button{position:relative}
+.sensory-footer .modoest{min-width:132px}.sensory-footer .modoest:disabled{opacity:.55}.sensory-footer .modoest:not(:disabled){background:#ffe08a;color:#5b4210}.sensory-footer .modoest[aria-pressed=true]{opacity:1;background:#cfeaff;color:#1f3f5b}
+.finest{display:flex;justify-content:center;gap:6px;margin:14px 0 4px}.finest svg{width:40px;height:40px;fill:#ffffff24}.finest svg.si{fill:#ffd66b}
+.finpts{font:600 28px Georgia,serif!important}
+.leyenda{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0;text-align:left}.leyenda>div{display:flex;gap:10px;align-items:center}.leyenda b{display:block;font-size:14px}.leyenda small{display:block;font-size:13px;line-height:1.3;opacity:.8}
+.ln{flex:none;position:relative;width:38px;height:26px;border-radius:9px;display:grid;place-items:center}.ln.star{background:linear-gradient(#fff,#ffe08a)}.ln.heart{background:linear-gradient(#fff1f5,#f27aa2)}.ln.larga{height:44px;background:linear-gradient(#a8dcec66 45%,#a8dcec 45%)}.ln.doble{background:linear-gradient(90deg,#cbb8f4 38%,#fff6e4 38% 62%,#cbb8f4 62%)}
+.ln.star::before,.ln.heart::before{content:"★";font-size:15px;color:#b9791f}.ln.heart::before{content:"♥";color:#fff}
