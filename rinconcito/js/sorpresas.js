@@ -9,7 +9,7 @@ const CAL = [
  ['Universos infinitos','universo','✦','lila',0,'Explora flores fractales, copos, triángulos y universos.'],
  ['Un ramo para ti','ramo','✿','mante',0,'Combina flores, pinta jarrones y guarda tus propios arreglos.'],
  ['Tu estudio de estilo','vestir','','rosa',0,'Crea tus propios looks con prendas, accesorios y composiciones a tu gusto.'],
- ['La canción que amas','ritmo','♫','mante',1,'Una canción especial te espera. Descúbrela cuando empieces a jugar.']
+ ['Las canciones que amas','ritmo','♫','mante',1,'Una canción sorpresa y otras tres para tocar a tu ritmo.']
 ];
 const CAL_COUNT=CAL.length, CAL_KEY='cal-abiertos-v7';
 const TEMAS = {
