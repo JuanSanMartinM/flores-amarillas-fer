@@ -183,6 +183,9 @@ const ASMR = (() => {
     vol() { if (AC) maestro.gain.setTargetAtTime(fuerza(), AC.currentTime, .08); },
     calla() { if (AC) AC.suspend().catch(() => {}); try { navigator.audioSession.type = 'auto'; } catch {} },
     prende() { try { navigator.audioSession.type = 'playback'; } catch {} despierta(); },
+    // Para el ambiente y la musiquita (temporada.js)
+    bus: () => listo() && { AC, salida, jardin, bufer }, util: { grano, gota, ruido, vaiven, cose, nivel, ra, rlog },
+    receta(n, r) { RECETA[n] = r; DOS.add(n); },
     _prueba: () => { listo(); return { AC, salida: maestro, bufer, nombres: Object.keys(RECETA) }; },
   };
 })();

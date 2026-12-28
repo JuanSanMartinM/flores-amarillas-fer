@@ -13,7 +13,7 @@ const guarda = {
 
 // Sonido apagado por defecto (los sonidos están en asmr.js). Calma = menos movimiento.
 const S = Object.assign(
-  { sonido: false, vol: .5, tacto: true, calma: matchMedia('(prefers-reduced-motion:reduce)').matches },
+  { sonido: false, musica: true, vol: .5, tacto: true, calma: matchMedia('(prefers-reduced-motion:reduce)').matches },
   guarda.lee('ajustes', {}));
 
 
@@ -31,11 +31,11 @@ function vibra(ms) {
   if (!S.tacto || !TACTO) return; const t = performance.now(); if (t - ultTic < 45) return; ultTic = t;
   if (TACTO === 'android') { try { navigator.vibrate(ms); } catch {} }
   else if (TACTO === 'codigo') { const l = document.getElementById('tic-codigo'); porCodigo = true; try { l.click(); } finally { porCodigo = false; } }
-  else listoTic = true; // el toquecito sale al levantar el dedo
+  else { listoTic = true; Roza.pide(); } // el toquecito sale al levantar el dedo, o al deslizar (tacto.js)
 }
 // Vibración que acompaña al dedo mientras se desliza
-let ultRoce = 0; const vibraRoce = (cada = 90) => { const t = performance.now(); if (t - ultRoce > cada) { ultRoce = t; if (TACTO !== 'toque') vibra(4); } };
-addEventListener('pointerdown', () => { listoTic = false; }, true);
+let ultRoce = 0; const vibraRoce = (cada = 90) => { const t = performance.now(); if (t - ultRoce > cada) { ultRoce = t; if (TACTO !== 'toque' || Roza.activo) vibra(4); } };
+addEventListener('pointerdown', () => { listoTic = false; Roza.antes = false; }, true);
 document.addEventListener('click', e => { const l = e.target.closest && e.target.closest('label[for=tic]'); if (!l || porCodigo) return; if (l.dataset.boton) listoTic = S.tacto; if (!listoTic || TACTO !== 'toque') e.preventDefault(); listoTic = false; });
 const Tic = () => TACTO === 'toque' && html`<label htmlFor="tic" data-boton="1" className="tic" aria-hidden="true"></label>`;
 
@@ -59,6 +59,7 @@ function Stage({ make, opts, api, label }) {
       if (env.w) g.frame(dt, t); raf = requestAnimationFrame(loop);
     };
     raf = requestAnimationFrame(loop);
+    Roza.pon(dedo.current);
     const tq = dedo.current, P = new Map(), pos = e => { const r = cv.getBoundingClientRect(); return { id: e.pointerId, x: e.clientX - r.left, y: e.clientY - r.top }; };
     const down = e => { e.preventDefault(); try { tq.setPointerCapture(e.pointerId); } catch {} const p = pos(e); P.set(p.id, p); g.down && g.down(p); };
     const move = e => { const a = P.get(e.pointerId); if (!a) return; const p = pos(e); P.set(p.id, p); g.move && g.move(p, a); };
