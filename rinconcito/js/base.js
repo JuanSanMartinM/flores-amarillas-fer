@@ -27,11 +27,11 @@ const TACTO = (() => {
   const v = /Version\/(\d+)\.(\d+)/.exec(navigator.userAgent); return v && +v[1] + v[2] / 100 < 26.05 ? 'codigo' : 'toque';
 })();
 let listoTic = false, porCodigo = false, ultTic = 0;
-function vibra(ms) {
-  if (!S.tacto || !TACTO) return; const t = performance.now(); if (t - ultTic < 45) return; ultTic = t;
+function vibra(ms, final = false) {
+  if (!S.tacto || !TACTO) return; const t = performance.now(); if (!final && t - ultTic < 45) return; ultTic = t;
   if (TACTO === 'android') { try { navigator.vibrate(ms); } catch {} }
   else if (TACTO === 'codigo') { const l = document.getElementById('tic-codigo'); porCodigo = true; try { l.click(); } finally { porCodigo = false; } }
-  else { listoTic = true; Roza.pide(); } // el toquecito sale al levantar el dedo, o al deslizar (tacto.js)
+  else { listoTic = true; Roza.pide(final); } // el toquecito sale al levantar el dedo, o al deslizar (tacto.js)
 }
 // Vibración que acompaña al dedo mientras se desliza
 let ultRoce = 0; const vibraRoce = (cada = 90) => { const t = performance.now(); if (t - ultRoce > cada) { ultRoce = t; if (TACTO !== 'toque' || Roza.activo) vibra(4); } };
@@ -63,12 +63,12 @@ function Stage({ make, opts, api, label }) {
     const tq = dedo.current, P = new Map(), pos = e => { const r = cv.getBoundingClientRect(); return { id: e.pointerId, x: e.clientX - r.left, y: e.clientY - r.top }; };
     const down = e => { e.preventDefault(); try { tq.setPointerCapture(e.pointerId); } catch {} const p = pos(e); P.set(p.id, p); g.down && g.down(p); };
     const move = e => { const a = P.get(e.pointerId); if (!a) return; const p = pos(e); P.set(p.id, p); g.move && g.move(p, a); };
-    const up = e => { if (!P.has(e.pointerId)) return; const p = pos(e); P.delete(p.id); g.up && g.up(p); };
+    const up = e => { if (!P.has(e.pointerId)) return; const p = pos(e); p.cancelled=e.type==='pointercancel'||e.type==='lostpointercapture'; P.delete(p.id); g.up && g.up(p); };
     // Teclado: Enter o espacio toca el centro.
     const key = e => { if (e.key !== 'Enter' && e.key !== ' ') return; e.preventDefault(); const p = { id: -1, x: env.w / 2, y: env.h / 2 }; g.down && g.down(p); setTimeout(() => g.up && g.up(p), 250); };
     tq.addEventListener('pointerdown', down); tq.addEventListener('pointermove', move);
-    tq.addEventListener('pointerup', up); tq.addEventListener('pointercancel', up); cv.addEventListener('keydown', key);
-    return () => { cancelAnimationFrame(raf); ro.disconnect(); g.fin && g.fin(); };
+    tq.addEventListener('pointerup', up); tq.addEventListener('pointercancel', up); tq.addEventListener('lostpointercapture', up); cv.addEventListener('keydown', key);
+    return () => { cancelAnimationFrame(raf); ro.disconnect(); for(const p of P.values())g.up&&g.up({...p,cancelled:true}); P.clear(); tq.removeEventListener('pointerdown',down); tq.removeEventListener('pointermove',move); tq.removeEventListener('pointerup',up); tq.removeEventListener('pointercancel',up); tq.removeEventListener('lostpointercapture',up); cv.removeEventListener('keydown',key); Roza.quita(tq); g.fin && g.fin(); };
   }, []);
   useEffect(() => { game.current && game.current.set && game.current.set(opts || {}); }, [JSON.stringify(opts)]);
   return html`<canvas ref=${ref} tabIndex="0" role="img" aria-label=${label}></canvas><label ref=${dedo} htmlFor="tic" className="toque" aria-hidden="true"></label>`;
